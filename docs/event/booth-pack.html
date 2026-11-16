@@ -133,7 +133,7 @@
     .station .fill td { height: 30px; }
     .station .chartrow { grid-template-columns: minmax(0, 1fr) 300px; }
     .station .chartrow figure svg { width: 300px; }
-    .gauge-wrap svg { max-width: none; }
+    .gauge-wrap svg, #heli-fig svg, #foil-fig svg { max-width: none; }
     .two, .three, .chartrow, .card, .tier, table, figure { break-inside: avoid; }
     .print-only { display: block; }
     * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
@@ -163,6 +163,7 @@
       <li><a href="#trial">Trial card</a></li>
       <li><a href="#markers">Range markers</a></li>
       <li><a href="#tokens">Tokens and leaderboard</a></li>
+      <li><a href="#templates">Helicopter and foil templates</a></li>
       <li><a href="#stall">Price test for your own stall</a></li>
     </ol>
   </nav>
@@ -909,6 +910,23 @@
       </div>
     </section>
 
+    <!-- ============ TEMPLATES ============ -->
+    <section class="sheet" id="templates">
+      <div class="eyebrow">Printable · print at 100% on plain paper</div>
+      <h2>Templates for booths 6 and 7</h2>
+      <p class="lede">Three helicopter strips with 2, 3 and 4 cm blades and a centimetre rule down the side, and the 15 cm foil square with a centimetre grid so the base and wall height can be read straight off the folds.</p>
+      <h3>Paper helicopter strips</h3>
+      <ol>
+        <li>Cut out a strip. Cut down the dashed centre line as far as the blade length you want.</li>
+        <li>Fold one blade forward and one back at the chosen centimetre mark.</li>
+        <li>Cut in at the two side marks and fold the flaps inward to make the body. Slide the paper clip on at the bottom.</li>
+      </ol>
+      <figure id="heli-fig"><figcaption>Blade length is read on the rule from the top edge. All three strips are 19 cm tall.</figcaption></figure>
+      <h3>Foil square</h3>
+      <p>Lay the foil on the square, cut along the outer edge, then fold the walls up along any grid line. The grid also measures the finished boat: count squares for the base, count lines for the wall height.</p>
+      <figure id="foil-fig"><figcaption>15 cm × 15 cm with a 1 cm grid.</figcaption></figure>
+    </section>
+
     <!-- ============ STALL PRICE TEST ============ -->
     <section class="sheet" id="stall">
       <div class="eyebrow">Take-home card · for every stall at the fair</div>
@@ -1042,7 +1060,64 @@
       fig.insertBefore(svg, fig.firstChild);
     }
 
+    /* Helicopter strips in millimetres: three blade widths, a centimetre rule, cut and fold marks. */
+    function heli(fig) {
+      var H = 190, widths = [20, 30, 40], gap = 3, x = 0;
+      var total = widths.reduce(function (s, w) { return s + 2 * w; }, 0) + gap * (widths.length - 1);
+      var svg = el('svg', { width: total + 'mm', height: (H + 6) + 'mm', viewBox: '0 0 ' + total + ' ' + (H + 6), role: 'img', 'aria-label': 'Paper helicopter templates' });
+      var ink = '#1e2a4a', soft = '#4a5578', f = 'Nunito, sans-serif';
+      widths.forEach(function (w) {
+        var W = 2 * w, top = 3;
+        svg.appendChild(el('rect', { x: x, y: top, width: W, height: H, fill: '#ffffff', stroke: ink, 'stroke-width': 0.5 }));
+        /* centre cut line for the blades */
+        svg.appendChild(el('line', { x1: x + w, y1: top, x2: x + w, y2: top + 125, stroke: ink, 'stroke-width': 0.4, 'stroke-dasharray': '2 1.5' }));
+        svg.appendChild(el('text', { x: x + w + 1.5, y: top + 20, 'font-size': 2.6, 'font-family': f, fill: soft, transform: 'rotate(90 ' + (x + w + 1.5) + ' ' + (top + 20) + ')' }, 'cut to the blade length you want'));
+        /* centimetre rule along the left edge */
+        for (var mm = 0; mm <= 125; mm += 5) {
+          var len = mm % 10 === 0 ? 4 : 2;
+          svg.appendChild(el('line', { x1: x, y1: top + mm, x2: x + len, y2: top + mm, stroke: ink, 'stroke-width': 0.3 }));
+          if (mm % 10 === 0 && mm > 0) svg.appendChild(el('text', { x: x + 5, y: top + mm + 1, 'font-size': 2.4, 'font-family': f, fill: soft }, (mm / 10) + ''));
+        }
+        /* suggested fold marks */
+        [60, 90, 120].forEach(function (mm) {
+          svg.appendChild(el('line', { x1: x, y1: top + mm, x2: x + W, y2: top + mm, stroke: soft, 'stroke-width': 0.3, 'stroke-dasharray': '1 1' }));
+          svg.appendChild(el('text', { x: x + W - 1, y: top + mm - 1, 'text-anchor': 'end', 'font-size': 2.4, 'font-family': f, fill: soft }, 'fold ' + (mm / 10) + ' cm'));
+        });
+        /* body flaps */
+        var fy = top + 140;
+        svg.appendChild(el('line', { x1: x, y1: fy, x2: x + w / 2, y2: fy, stroke: ink, 'stroke-width': 0.5 }));
+        svg.appendChild(el('line', { x1: x + W - w / 2, y1: fy, x2: x + W, y2: fy, stroke: ink, 'stroke-width': 0.5 }));
+        svg.appendChild(el('line', { x1: x + w / 2, y1: fy, x2: x + w / 2, y2: top + H, stroke: soft, 'stroke-width': 0.3, 'stroke-dasharray': '1 1' }));
+        svg.appendChild(el('line', { x1: x + W - w / 2, y1: fy, x2: x + W - w / 2, y2: top + H, stroke: soft, 'stroke-width': 0.3, 'stroke-dasharray': '1 1' }));
+        svg.appendChild(el('text', { x: x + W / 2, y: fy + 8, 'text-anchor': 'middle', 'font-size': 2.4, 'font-family': f, fill: soft }, 'cut in, fold flaps'));
+        svg.appendChild(el('text', { x: x + W / 2, y: fy + 12, 'text-anchor': 'middle', 'font-size': 2.4, 'font-family': f, fill: soft }, 'inward'));
+        svg.appendChild(el('rect', { x: x + W / 2 - 3, y: top + H - 12, width: 6, height: 9, rx: 1.5, fill: 'none', stroke: ink, 'stroke-width': 0.4 }));
+        svg.appendChild(el('text', { x: x + W / 2, y: top + H - 1, 'text-anchor': 'middle', 'font-size': 2.2, 'font-family': f, fill: soft }, 'clip'));
+        svg.appendChild(el('text', { x: x + W / 2, y: top + 8, 'text-anchor': 'middle', 'font-size': 3, 'font-family': 'Fredoka, Nunito, sans-serif', 'font-weight': 600, fill: ink }, (w / 10) + ' cm blades'));
+        x += W + gap;
+      });
+      fig.insertBefore(svg, fig.firstChild);
+    }
+
+    /* The 15 cm foil square with a 1 cm grid, in millimetres. */
+    function foil(fig) {
+      var S = 150, pad = 4, ink = '#1e2a4a', soft = '#4a5578';
+      var svg = el('svg', { width: (S + pad * 2) + 'mm', height: (S + pad * 2) + 'mm', viewBox: '0 0 ' + (S + pad * 2) + ' ' + (S + pad * 2), role: 'img', 'aria-label': '15 centimetre foil square template' });
+      svg.appendChild(el('rect', { x: pad, y: pad, width: S, height: S, fill: '#ffffff', stroke: ink, 'stroke-width': 0.6 }));
+      for (var i = 1; i < 15; i++) {
+        svg.appendChild(el('line', { x1: pad + i * 10, y1: pad, x2: pad + i * 10, y2: pad + S, stroke: soft, 'stroke-width': 0.25 }));
+        svg.appendChild(el('line', { x1: pad, y1: pad + i * 10, x2: pad + S, y2: pad + i * 10, stroke: soft, 'stroke-width': 0.25 }));
+        svg.appendChild(el('text', { x: pad + i * 10, y: pad - 1, 'text-anchor': 'middle', 'font-size': 2.4, 'font-family': 'Nunito, sans-serif', fill: soft }, i + ''));
+        svg.appendChild(el('text', { x: pad - 1, y: pad + i * 10 + 0.9, 'text-anchor': 'end', 'font-size': 2.4, 'font-family': 'Nunito, sans-serif', fill: soft }, i + ''));
+      }
+      svg.appendChild(el('text', { x: pad + S / 2, y: pad + S / 2 + 1.5, 'text-anchor': 'middle', 'font-size': 4, 'font-family': 'Fredoka, Nunito, sans-serif', 'font-weight': 600, fill: ink }, '15 cm × 15 cm foil square'));
+      svg.appendChild(el('text', { x: pad + S / 2, y: pad + S / 2 + 6.5, 'text-anchor': 'middle', 'font-size': 2.6, 'font-family': 'Nunito, sans-serif', fill: soft }, 'cut on the outer line · each small square is 1 cm'));
+      fig.insertBefore(svg, fig.firstChild);
+    }
+
     document.querySelectorAll('figure[data-lane]').forEach(lane);
+    var hf = document.getElementById('heli-fig'); if (hf) heli(hf);
+    var ff = document.getElementById('foil-fig'); if (ff) foil(ff);
     document.querySelectorAll('figure[data-grid]').forEach(grid);
     var g = document.getElementById('gauge-fig'); if (g) gauge(g);
   })();
