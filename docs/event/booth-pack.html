@@ -1,0 +1,1049 @@
+<title>Builders' Fair Booth Pack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<style>
+  /* Layout: a stack of A4-shaped sheets, one per booth or printable, with a sticky contents rail on wide screens. */
+  :root {
+    --bg: #fff8ec;
+    --paper: #ffffff;
+    --fg: #1e2a4a;
+    --muted: #4a5578;
+    --line: #e8dfc9;
+    --tint: #fdf3dd;
+    --rocket: #ff6b6b;
+    --sun: #ffd93d;
+    --sky: #4cc9f0;
+    --grass: #6bcb77;
+    --grape: #845ec2;
+    --ink-shadow: rgba(30, 42, 74, 0.15);
+    --display: 'Fredoka', ui-rounded, 'Nunito', system-ui, sans-serif;
+    --body: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131a2c; --paper: #1d2640; --fg: #f3efe6; --muted: #b9c0d4; --line: #344060; --tint: #273252;
+      --ink-shadow: rgba(0, 0, 0, 0.35); color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #131a2c; --paper: #1d2640; --fg: #f3efe6; --muted: #b9c0d4; --line: #344060; --tint: #273252;
+    --ink-shadow: rgba(0, 0, 0, 0.35); color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 24px;
+  }
+  h1, h2, h3, h4 { font-family: var(--display); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+  h1 { font-size: 2.4rem; }
+  h2 { font-size: 1.7rem; }
+  h3 { font-size: 1.15rem; margin-top: 1.4rem; margin-bottom: .4rem; }
+  h4 { font-size: 1rem; margin-top: 1rem; margin-bottom: .25rem; }
+  p { margin: .35rem 0; }
+  a { color: inherit; }
+  .wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; align-items: start; }
+  .toc { position: sticky; top: 16px; font-size: .9rem; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .toc a { display: block; padding: 6px 10px; border-radius: 999px; text-decoration: none; color: var(--muted); }
+  .toc a:hover, .toc a:focus-visible { background: var(--paper); color: var(--fg); outline: none; }
+  .toc .k { font-family: var(--display); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px; }
+  main { min-width: 0; display: grid; gap: 28px; }
+  .sheet {
+    background: var(--paper); border-radius: 22px; padding: 30px 32px; box-shadow: 0 6px 0 var(--ink-shadow); min-width: 0;
+  }
+  .eyebrow { font-family: var(--display); font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .lede { font-size: 1.08rem; color: var(--muted); max-width: 62ch; }
+  table { border-collapse: collapse; width: 100%; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { font-family: var(--display); font-weight: 600; font-size: .82rem; letter-spacing: .03em; color: var(--muted); }
+  .tbl { overflow-x: auto; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-family: var(--display); font-size: .78rem; background: var(--tint); }
+  .two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 22px; align-items: start; }
+  .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .tier { background: var(--tint); border-radius: 14px; padding: 12px 14px; font-size: .9rem; }
+  .tier b { font-family: var(--display); display: block; margin-bottom: 4px; }
+  ol, ul { margin: .3rem 0 .3rem 1.2rem; padding: 0; }
+  li { margin: .18rem 0; }
+  .st-head { display: flex; gap: 18px; align-items: center; padding-bottom: 16px; border-bottom: 4px solid var(--c, var(--sun)); margin-bottom: 16px; }
+  .st-num { flex: 0 0 auto; width: 58px; height: 58px; border-radius: 18px; background: var(--c, var(--sun)); color: #1e2a4a; display: grid; place-items: center; font-family: var(--display); font-size: 1.9rem; font-weight: 700; }
+  .st-meta { color: var(--muted); font-size: .92rem; margin-top: 4px; }
+  figure { margin: 0; }
+  figure svg { width: 100%; height: auto; display: block; }
+  figcaption { font-size: .8rem; color: var(--muted); margin-top: 6px; }
+  .card { border: 2px dashed var(--line); border-radius: 16px; padding: 18px 20px; margin-top: 18px; }
+  .card-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .card-title h3 { margin: 0; }
+  .blanks { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px 18px; font-size: .9rem; margin: 10px 0; }
+  .blank { border-bottom: 1.5px solid var(--fg); padding-bottom: 2px; }
+  .blank span { color: var(--muted); font-size: .8rem; }
+  .fill td { height: 34px; }
+  .chartrow { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 20px; align-items: start; }
+  .order { background: var(--tint); border-radius: 14px; padding: 12px 14px; }
+  .order b { font-family: var(--display); }
+  .note { font-size: .86rem; color: var(--muted); }
+  .safety { border-left: 5px solid var(--rocket); padding: 8px 14px; background: var(--tint); border-radius: 0 12px 12px 0; margin-top: 12px; font-size: .92rem; }
+  .cut { border: 1.5px dashed var(--muted); }
+  .markers { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  .marker { aspect-ratio: 1 / 1.1; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: clamp(3rem, 14vw, 7.5rem); line-height: 1; }
+  .marker small { font-size: .3em; display: block; text-align: center; font-weight: 600; color: var(--muted); }
+  .tokens { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .token { aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--fg); display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 1.3rem; }
+  .token.five { background: var(--sun); color: #1e2a4a; }
+  .gauge-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .gauge-wrap svg { max-width: 100%; height: auto; }
+  .print-only { display: none; }
+  @media (max-width: 860px) {
+    .wrap { grid-template-columns: minmax(0, 1fr); }
+    .toc { position: static; }
+    .two, .three, .chartrow { grid-template-columns: minmax(0, 1fr); }
+    .sheet { padding: 22px 18px; }
+    h1 { font-size: 1.9rem; }
+  }
+  @media (prefers-reduced-motion: no-preference) { a { transition: background .15s; } }
+  @media print {
+    :root { --bg: #fff; --paper: #fff; --fg: #1e2a4a; --muted: #4a5578; --line: #d9d2c0; --tint: #f6efe0; --ink-shadow: transparent; }
+    @page { size: A4; margin: 11mm; }
+    body { padding: 0; font-size: 11px; line-height: 1.4; }
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.45rem; }
+    h3 { font-size: 1rem; margin-top: .9rem; margin-bottom: .25rem; }
+    .lede { font-size: .95rem; }
+    .wrap { display: block; max-width: none; }
+    .toc { display: none; }
+    main { display: block; }
+    .sheet { box-shadow: none; border-radius: 0; padding: 0; margin: 0; break-after: page; }
+    .sheet:last-child { break-after: auto; }
+    .two { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 14px; }
+    .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .chartrow { display: grid; grid-template-columns: minmax(0, 1fr) 215px; gap: 14px; }
+    .chartrow figure svg { width: 215px; }
+    th, td { padding: 3px 5px; }
+    table { font-size: .82rem; }
+    .fill td { height: 24px; }
+    .tier { padding: 7px 9px; font-size: .82rem; border-radius: 9px; }
+    .card { padding: 10px 12px; margin-top: 10px; border-radius: 10px; }
+    .st-head { padding-bottom: 8px; margin-bottom: 8px; }
+    .st-num { width: 42px; height: 42px; font-size: 1.4rem; border-radius: 12px; }
+    .safety { margin-top: 8px; font-size: .85rem; }
+    .markers { grid-template-columns: 1fr 1fr; }
+    .marker { aspect-ratio: 1 / 0.85; font-size: 6.5rem; break-inside: avoid; }
+    .station .card { break-before: page; margin-top: 0; }
+    .station .fill td { height: 30px; }
+    .station .chartrow { grid-template-columns: minmax(0, 1fr) 300px; }
+    .station .chartrow figure svg { width: 300px; }
+    .gauge-wrap svg { max-width: none; }
+    .two, .three, .chartrow, .card, .tier, table, figure { break-inside: avoid; }
+    .print-only { display: block; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+
+<div class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <div class="k">Pack</div>
+    <ol>
+      <li><a href="#overview">Overview and rules</a></li>
+      <li><a href="#shopping">Shopping list</a></li>
+    </ol>
+    <div class="k">Booths</div>
+    <ol>
+      <li><a href="#s1">1 · Water rocket</a></li>
+      <li><a href="#s2">2 · Stomp rocket post office</a></li>
+      <li><a href="#s3">3 · Catapult calibration</a></li>
+      <li><a href="#s4">4 · Bridge under budget</a></li>
+      <li><a href="#s5">5 · Ramp car</a></li>
+      <li><a href="#s6">6 · Paper helicopter</a></li>
+      <li><a href="#s7">7 · Foil boat</a></li>
+    </ol>
+    <div class="k">Printables</div>
+    <ol>
+      <li><a href="#gauge">Angle gauge</a></li>
+      <li><a href="#trial">Trial card</a></li>
+      <li><a href="#markers">Range markers</a></li>
+      <li><a href="#tokens">Tokens and leaderboard</a></li>
+      <li><a href="#stall">Price test for your own stall</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <!-- ============ OVERVIEW ============ -->
+    <section class="sheet" id="overview">
+      <div class="eyebrow">Builders of Tomorrow · Ascent I-Tech</div>
+      <h1>Builders' Fair Booth Pack</h1>
+      <p class="lede">Seven challenge booths for ages 4 to 16. Every booth has a target, two or three settings the team can change, a limited number of tries, and a card to write on. Kids do the measuring themselves.</p>
+
+      <h3>The seven booths</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>#</th><th>Booth</th><th>Where and space</th><th>Ages</th><th>Kids measure</th><th>Hidden lesson</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><b>Water rocket: land in the zone</b></td><td>Outdoors, 35 m × 10 m lane</td><td>8–16</td><td>water in ml, pressure in psi, angle in °, distance in m</td><td>two inputs interact, hold one and tune the other, interpolate between near misses</td></tr>
+            <tr><td>2</td><td><b>Stomp rocket post office</b></td><td>Hall or lawn, 10 m lane</td><td>4–11</td><td>angle in °, distance in m</td><td>one setting at a time, bigger is not always better</td></tr>
+            <tr><td>3</td><td><b>Catapult: calibrate, then take the order</b></td><td>Indoors, 6 m lane</td><td>6–16</td><td>pull-back angle in °, projectile mass in g, distance in cm</td><td>a calibration table, then interpolation for a target never tried</td></tr>
+            <tr><td>4</td><td><b>Bridge under budget</b></td><td>Table, 30 cm gap</td><td>6–16</td><td>bridge mass in g, load in g, cost in tokens</td><td>strength per token, triangles, testing to failure on purpose</td></tr>
+            <tr><td>5</td><td><b>Ramp car: stop at the line</b></td><td>Indoors, 5 m lane</td><td>4–16</td><td>ramp angle in °, release height in cm, car mass in g, stop distance in cm</td><td>bracketing, overshoot and undershoot, a straight-line fit</td></tr>
+            <tr><td>6</td><td><b>Paper helicopter: slowest fall</b></td><td>Indoors, 2 m drop</td><td>4–16</td><td>blade length in cm, clips, fall time in s</td><td>single readings lie, average three, curves have a peak</td></tr>
+            <tr><td>7</td><td><b>Foil boat: predict the coins</b></td><td>Table with a water tub</td><td>4–16</td><td>base in cm × cm, wall height in cm, coins</td><td>predict before testing, estimates improve with data</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Changes from the first list of nine: parachute delivery and marble run are dropped, the balloon car became a ramp car because a ramp angle and a release height can be measured and repeated, and the price test moved to a take-home card for every stall.</p>
+
+      <div class="two">
+        <div>
+          <h3>How every booth works</h3>
+          <ol>
+            <li><b>Predict.</b> The team writes what they think will happen before they touch anything.</li>
+            <li><b>Set.</b> They set the knobs and write the numbers down, read from a tool, not guessed.</li>
+            <li><b>Measure.</b> A kid holds the tape, the ruler, the gauge or the stopwatch. A helper only confirms.</li>
+            <li><b>Record.</b> Result goes on the card next to the settings.</li>
+            <li><b>Change one thing.</b> Only one knob moves between tries, and the card asks why.</li>
+          </ol>
+          <p>Five tries per team at every booth. A written reason for a change earns one bonus try. After the free tries, the helper gives a <b>customer order</b>, a target the team has not hit, and they get one shot at it.</p>
+          <h3>The rule of the fair</h3>
+          <p><b>If it is a setting, it has a number and a tool.</b> Angles are read on the printed angle gauge or a protractor, never "a bit higher". Distances come off a tape, masses off the scale, water off the measuring cylinder, time off a stopwatch.</p>
+        </div>
+        <div>
+          <h3>Age tiers at the same booth</h3>
+          <div class="tier" style="margin-bottom:10px"><b>Ages 4 to 7 · Feel it</b> Two knobs with labelled stops (small, medium, big). Pictures on the card. A helper does anything that needs force.</div>
+          <div class="tier" style="margin-bottom:10px"><b>Ages 8 to 11 · Record it</b> Three knobs, numbers in the table, dots on the printed chart grid.</div>
+          <div class="tier"><b>Ages 12 to 16 · Model it</b> Draw a line through the dots, predict the customer order, explain the error. Materials cost tokens and the score is divided by cost.</div>
+          <h3>Scoring</h3>
+          <p>Score closeness, not just hits: a landing 50 cm from the zone still earns points, so near misses feel like progress. Where tokens are used, the score is performance divided by tokens spent.</p>
+          <h3>Helpers and timing</h3>
+          <p>Two helpers per booth: one runs the booth, one checks measurements and keeps the leaderboard. Ten minutes per team, teams of two or three. A whiteboard per booth shows the top five.</p>
+        </div>
+      </div>
+      <div class="safety"><b>Safety in one line per booth.</b> Rocket: 40 psi maximum, goggles for the pumper, nobody past the safety line. Catapult and stomp rocket: soft projectiles only, launch line faces away from people. Bridge: a box under the load bucket. Boat: towels and a tray. Hot glue is for adults.</div>
+    </section>
+
+    <!-- ============ SHOPPING ============ -->
+    <section class="sheet" id="shopping">
+      <div class="eyebrow">Buy and print</div>
+      <h2>Shopping list</h2>
+      <p class="lede">Prices are rough Indian retail estimates to size the budget; check local shops. Print the gauge and range markers on card and laminate them.</p>
+
+      <h3>Shared measuring kit</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Item</th><th>Qty</th><th>Used at</th><th>Notes</th><th>Approx. ₹</th></tr></thead>
+          <tbody>
+            <tr><td>Open-reel measuring tape, 30 m</td><td>1</td><td>Booth 1</td><td>laid along the rocket lane and left there</td><td>500</td></tr>
+            <tr><td>Steel measuring tape, 5 m</td><td>4</td><td>Booths 2, 3, 5, 6</td><td>one stays taped along each lane</td><td>4 × 150</td></tr>
+            <tr><td>Plastic ruler, 30 cm</td><td>10</td><td>Booths 5, 6, 7</td><td>blade length, release height, foil squares</td><td>10 × 20</td></tr>
+            <tr><td>Plastic protractor, 180°</td><td>6</td><td>Booths 1, 2, 3, 5</td><td>the real tool for the older tier, cross-checks the paper gauge</td><td>6 × 20</td></tr>
+            <tr><td>Angle gauge from this pack, on card</td><td>6</td><td>Booths 1, 2, 3, 5</td><td>plus 1 m of thread and six M8 nuts as plumb bobs</td><td>60</td></tr>
+            <tr><td>Digital kitchen scale, 0.1 g, up to 5 kg</td><td>2</td><td>Booths 3, 4, 5, 7</td><td>bridge mass and load, projectile and car mass, coins</td><td>2 × 800</td></tr>
+            <tr><td>Stopwatch (or a phone timer)</td><td>3</td><td>Booth 6</td><td>kids press it, not helpers</td><td>3 × 200</td></tr>
+            <tr><td>Plastic measuring cylinder, 500 ml</td><td>2</td><td>Booth 1</td><td>plus four 60 ml syringes for fine steps</td><td>2 × 150 + 4 × 20</td></tr>
+            <tr><td>Bicycle floor pump with psi gauge</td><td>2</td><td>Booth 1</td><td>one spare; the gauge is the pressure reading</td><td>2 × 1,200</td></tr>
+            <tr><td>Chalk, masking tape, 20 m rope</td><td>1 set</td><td>all lanes</td><td>zones, launch lines, stop strips</td><td>300</td></tr>
+            <tr><td>Clipboards, pencils, erasers</td><td>10, 40, 10</td><td>all</td><td>one clipboard per team in play</td><td>700</td></tr>
+            <tr><td>A3 whiteboard and markers</td><td>7</td><td>all</td><td>leaderboard per booth</td><td>7 × 200</td></tr>
+            <tr><td>Safety goggles, first-aid kit, towels</td><td>2, 1, 6</td><td>Booths 1, 7</td><td></td><td>600</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Per booth</h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Booth</th><th>Items</th><th>Approx. ₹</th></tr></thead>
+          <tbody>
+            <tr><td><b>1 Water rocket</b></td><td>6 identical 2 L PET bottles, the Ascent launcher with a 10 m release cord, foam nose cones and cardboard fins, duct tape, a 20 L water can with funnel and bucket, 6 cones, rope or chalk for three landing arcs, a tarp</td><td>1,500</td></tr>
+            <tr><td><b>2 Stomp rocket</b></td><td>2 stomp-rocket kits with adjustable launch tube, 8 spare foam rockets, 3 doormats or A3 house signs numbered 1 to 3, 4 cones</td><td>2,000</td></tr>
+            <tr><td><b>3 Catapult</b></td><td>2 wooden catapults built in advance (30 × 15 cm plywood base, 25 cm arm on a hinge, cup on the end, 20 rubber bands, angle stops at 30°, 45°, 60°, 75°), 10 pom-poms, 6 ping-pong balls, 6 foam balls, floor tape</td><td>900</td></tr>
+            <tr><td><b>4 Bridge</b></td><td>1,000 ice-cream sticks, 200 straws, 50 m string, masking tape, 3 hot-glue guns and 60 sticks (adults only), two equal blocks for the 30 cm gap, an S-hook, a 1 L bucket, 5 kg sand and a scoop, a cardboard box as a catch tray</td><td>1,800</td></tr>
+            <tr><td><b>5 Ramp car</b></td><td>two 1 m planks or stiff boards, a hinged stand or a stack of blocks, 4 identical toy cars, washers and tape for added mass, floor tape for the stop strip</td><td>900</td></tr>
+            <tr><td><b>6 Helicopter</b></td><td>200 sheets of A4, 6 scissors, 2 boxes of paper clips, printed templates, a 2 m mark on a wall or pole, a step stool</td><td>500</td></tr>
+            <tr><td><b>7 Foil boat</b></td><td>2 rolls of kitchen foil, 300 one-rupee coins or steel washers, 2 plastic tubs about 40 × 30 cm, a tray, printed 15 × 15 cm cutting templates</td><td>700</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><b>Budget band:</b> about ₹16,000 to ₹20,000 for everything above, less if you already own tapes, a scale and a pump. Reusable kit is most of it.</p>
+      <p class="note"><b>Print:</b> angle gauge × 6 on 200 gsm card, trial cards × 40 per booth, range markers 1 to 12 m, three token sheets, seven leaderboards, one price-test card per stall.</p>
+    </section>
+
+    <!-- ============ BOOTH 1 ============ -->
+    <section class="sheet station" id="s1" style="--c: var(--rocket)">
+      <header class="st-head">
+        <div class="st-num">1</div>
+        <div>
+          <h2>Water rocket: land in the zone</h2>
+          <div class="st-meta">Ages 8–16 · Outdoors · Lane 35 m × 10 m · 12 min per team · 2 helpers, one is the pumper</div>
+        </div>
+      </header>
+      <div class="two">
+        <div>
+          <h3>The challenge</h3>
+          <p>Three landing arcs are chalked across the lane. The customer wants the rocket in the middle arc. Teams get five launches to find a combination of water, pressure and angle that lands there. Then the order changes to a different arc and they get one shot.</p>
+          <h3>What kids measure</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>What</th><th>Tool</th><th>Unit</th><th>How to read it right</th></tr></thead>
+              <tbody>
+                <tr><td>Water</td><td>500 ml cylinder, syringe for the last bit</td><td>ml</td><td>read at eye level at the bottom of the curve</td></tr>
+                <tr><td>Pressure</td><td>pump gauge</td><td>psi</td><td>pump slowly, stop at the number, never past 40</td></tr>
+                <tr><td>Launch angle</td><td>angle gauge on the launch rail, protractor to check</td><td>°</td><td>corner at the nozzle end, let the string settle</td></tr>
+                <tr><td>Landing distance</td><td>30 m tape along the lane edge</td><td>m</td><td>where it first touched, not where it rolled</td></tr>
+                <tr><td>Sideways miss</td><td>5 m tape from the centre line</td><td>m</td><td>wind pushes it, write the wind too</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure class="layout" data-lane='{"len":35,"w":10,"zones":[[12,16,"near"],[16,22,"CUSTOMER"],[22,28,"far"]],"launch":"launcher","safety":5,"tape":"30 m tape"}'>
+          <figcaption>Top view. Launcher at the left, safety line at 5 m behind it, three chalk arcs, tape along the bottom edge.</figcaption>
+        </figure>
+      </div>
+      <h3>Set up</h3>
+      <ol>
+        <li>Lay the 30 m tape along one edge of the lane and tape it down. Chalk the launch line at 0 m and a safety line 5 m behind it.</li>
+        <li>Fire two test launches at 45°, 400 ml, 35 psi. Chalk the three arcs around where they land: near, customer, far, each about 5 m deep.</li>
+        <li>Clip the angle gauge to the launch rail. Put the protractor, cylinder and a bucket of water on the table.</li>
+        <li>Fill in the launcher's fixed values on the whiteboard: bottle size, nozzle, fins. Teams only change water, pressure and angle.</li>
+      </ol>
+      <div class="three">
+        <div class="tier"><b>Ages 8 to 11</b> Angle fixed at 45°. Water at 300, 400 or 500 ml and pressure at 25, 30 or 35 psi. Two knobs, a 3 × 3 grid on the card.</div>
+        <div class="tier"><b>Ages 12 to 16</b> All three knobs. After two launches they must say which knob they will hold still and why, then tune the other.</div>
+        <div class="tier"><b>Tablet first</b> Teams can set the same values in the Water Rocket simulator on the site, write the predicted distance, and compare. The gap is the lesson about assumptions.</div>
+      </div>
+      <h3>Scoring</h3>
+      <p>Customer arc 10, next arc 5, lane but no arc 2. Customer order: 10 for a hit, minus 1 per metre of miss, never below 0.</p>
+      <div class="safety">Pumper wears goggles. 40 psi is the hard cap on the gauge. Everyone else stands behind the safety line, and the release cord is pulled from there.</div>
+
+      <div class="card">
+        <div class="card-title"><h3>Booth 1 calibration card</h3><span class="pill">Team ______________ · Wind: calm / light / gusty</span></div>
+        <div class="tbl">
+          <table class="fill">
+            <thead><tr><th>Try</th><th>Prediction (m)</th><th>Water (ml)</th><th>Pressure (psi)</th><th>Angle (°)</th><th>Landed (m)</th><th>Sideways (m)</th><th>Arc</th><th>What I will change and why</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>bonus</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chartrow">
+          <div class="order"><b>Customer order:</b> land in the ________ arc. One shot.<br>Our settings: water ______ ml · pressure ______ psi · angle ______ °<br>Why we chose them: ____________________________________________<br>Landed at ______ m · score ______</div>
+          <figure data-grid='{"x":"pressure (psi)","y":"distance (m)","xmax":40,"ymax":30,"xstep":5,"ystep":5}'><figcaption>One dot per try. Same water only.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOTH 2 ============ -->
+    <section class="sheet station" id="s2" style="--c: var(--sky)">
+      <header class="st-head">
+        <div class="st-num">2</div>
+        <div>
+          <h2>Stomp rocket post office</h2>
+          <div class="st-meta">Ages 4–11 · Hall or lawn · Lane 10 m × 3 m · 8 min per team · 2 helpers</div>
+        </div>
+      </header>
+      <div class="two">
+        <div>
+          <h3>The challenge</h3>
+          <p>Three houses sit at 3, 5 and 7 metres. The postmaster calls out a house, and the team has to deliver the foam rocket onto its mat by choosing the launch angle and how hard to stomp. The only thing the little ones change is the angle, read on the gauge.</p>
+          <h3>What kids measure</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>What</th><th>Tool</th><th>Unit</th><th>How to read it right</th></tr></thead>
+              <tbody>
+                <tr><td>Launch angle</td><td>angle gauge taped to the launch tube</td><td>°</td><td>corner at the top end of the tube, string hangs free</td></tr>
+                <tr><td>Stomp</td><td>a "step" standard: step on it, jump from the floor, jump from the step stool</td><td>small / medium / big</td><td>same kid stomps for the whole round</td></tr>
+                <tr><td>Distance</td><td>5 m tape along the lane, 10 m if you have one</td><td>m</td><td>first touch; the helper calls "mark" and the kid reads</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure class="layout" data-lane='{"len":10,"w":3,"zones":[[2.5,3.5,"House 1"],[4.5,5.5,"House 2"],[6.5,7.5,"House 3"]],"launch":"stomp pad","safety":0,"tape":"tape"}'>
+          <figcaption>Top view. Stomp pad at 0 m, three house mats one metre deep, tape down the side.</figcaption>
+        </figure>
+      </div>
+      <h3>Set up</h3>
+      <ol>
+        <li>Tape the measuring tape along the lane. Put the three mats with their house numbers centred on 3, 5 and 7 m.</li>
+        <li>Tape the angle gauge to the side of the launch tube so the string hangs below it. Check it reads 0° with the tube flat on the floor.</li>
+        <li>Mark three angle stops on the tube hinge with tape: 30°, 45°, 60°. The youngest only use the stops.</li>
+      </ol>
+      <div class="three">
+        <div class="tier"><b>Ages 4 to 7</b> Medium stomp only. Pick a tape stop: low, middle, high. Card has three rocket pictures to circle and a house to tick.</div>
+        <div class="tier"><b>Ages 8 to 11</b> Any angle, read on the gauge. Fill the angle-to-distance table at a medium stomp, then deliver to a house never hit, in one shot.</div>
+        <div class="tier"><b>Talk point</b> Ask which angle went furthest. It is around 45°, and 60° goes higher but not further. That is the whole lesson.</div>
+      </div>
+      <h3>Scoring</h3>
+      <p>On the mat 5, within one metre 2. Customer order: 5 for the mat, minus 1 per half metre.</p>
+
+      <div class="card">
+        <div class="card-title"><h3>Booth 2 delivery card</h3><span class="pill">Team ______________ · Stomp: small / medium / big</span></div>
+        <div class="tbl">
+          <table class="fill">
+            <thead><tr><th>Try</th><th>House asked</th><th>Angle (°)</th><th>I think it lands at (m)</th><th>Landed (m)</th><th>Delivered?</th><th>Next time I will…</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chartrow">
+          <div class="order"><b>Customer order:</b> deliver to House ____. One shot.<br>Angle we chose ______ ° because ______________________________<br>Landed at ______ m · score ______</div>
+          <figure data-grid='{"x":"angle (°)","y":"distance (m)","xmax":90,"ymax":10,"xstep":15,"ystep":1}'><figcaption>Dots for the 8 to 11 tier.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOTH 3 ============ -->
+    <section class="sheet station" id="s3" style="--c: var(--sun)">
+      <header class="st-head">
+        <div class="st-num">3</div>
+        <div>
+          <h2>Catapult: calibrate, then take the order</h2>
+          <div class="st-meta">Ages 6–16 · Indoors · Lane 6 m × 1.5 m · 10 min per team · 2 helpers</div>
+        </div>
+      </header>
+      <div class="two">
+        <div>
+          <h3>The challenge</h3>
+          <p>First the team builds a calibration table: pull the arm back to a measured angle, fire, measure the distance, repeat for three angles. Then the customer asks for a distance they never tried. They must read it off their own table, between two points, and fire once.</p>
+          <h3>What kids measure</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>What</th><th>Tool</th><th>Unit</th><th>How to read it right</th></tr></thead>
+              <tbody>
+                <tr><td>Pull-back angle</td><td>angle gauge held against the arm, or the fixed stops at 30, 45, 60, 75°</td><td>°</td><td>corner at the cup end, read where the string crosses</td></tr>
+                <tr><td>Projectile mass</td><td>kitchen scale</td><td>g</td><td>weigh before the first shot, write it on the card</td></tr>
+                <tr><td>Distance</td><td>5 m tape along the lane</td><td>cm</td><td>first bounce, read to the nearest 5 cm</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure class="layout" data-lane='{"len":6,"w":1.5,"zones":[[1,1.4,"cup A"],[2.2,2.6,"cup B"],[3.6,4,"cup C"]],"launch":"catapult","safety":0,"tape":"tape"}'>
+          <figcaption>Top view. Catapult clamped at 0 m, tape along the lane, three cups or chalk boxes for the order.</figcaption>
+        </figure>
+      </div>
+      <h3>Set up</h3>
+      <ol>
+        <li>Clamp the catapult to the table edge or weigh its base down. Tape the 5 m tape from the arm's pivot along the floor.</li>
+        <li>Screw angle stops to the base at 30°, 45°, 60° and 75° of pull-back so the younger tier gets repeatable shots. Check each stop with the protractor once.</li>
+        <li>Three projectiles in a tray with their masses written on tape: pom-pom, ping-pong ball, foam ball.</li>
+      </ol>
+      <div class="three">
+        <div class="tier"><b>Ages 6 to 9</b> Pom-pom only, stops only. Two shots at each of three stops, write the distances, then "hit cup B" in one shot.</div>
+        <div class="tier"><b>Ages 10 to 16</b> Any angle on the gauge, choose the projectile. Fill three rows, draw the line, read the angle for the order and write the reading before firing.</div>
+        <div class="tier"><b>Talk point</b> Two shots at the same angle rarely match. Ask them which number they trust more and why they should average.</div>
+      </div>
+      <h3>Scoring</h3>
+      <p>Customer order: 10 points, minus 1 per 10 cm of miss. A team that wrote the predicted angle before firing keeps 2 points even on a miss.</p>
+
+      <div class="card">
+        <div class="card-title"><h3>Booth 3 calibration card</h3><span class="pill">Team ______________ · Projectile ________ · mass ______ g</span></div>
+        <div class="tbl">
+          <table class="fill">
+            <thead><tr><th>Pull-back angle (°)</th><th>Shot 1 (cm)</th><th>Shot 2 (cm)</th><th>Average (cm)</th><th>Notes</th></tr></thead>
+            <tbody>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chartrow">
+          <div class="order"><b>Customer order:</b> land at ______ cm. One shot.<br>From our line, the angle should be ______ °<br>We fired at ______ ° and landed at ______ cm · miss ______ cm · score ______<br>Why we think it missed: ______________________________</div>
+          <figure data-grid='{"x":"pull-back angle (°)","y":"distance (cm)","xmax":90,"ymax":500,"xstep":15,"ystep":50}'><figcaption>Plot the averages, join them with a ruler.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOTH 4 ============ -->
+    <section class="sheet station" id="s4" style="--c: var(--grass)">
+      <header class="st-head">
+        <div class="st-num">4</div>
+        <div>
+          <h2>Bridge under budget</h2>
+          <div class="st-meta">Ages 6–16 · Indoors · Two tables, 30 cm gap · 20 min per team · 2 helpers, one on the glue gun</div>
+        </div>
+      </header>
+      <div class="two">
+        <div>
+          <h3>The challenge</h3>
+          <p>Build a bridge across a 30 cm gap that holds the customer's bucket. Every stick, straw and glue dot costs tokens, and the team has 40. The score is the load it held divided by what it cost, so a cheap bridge that holds beats an expensive one that holds a little more.</p>
+          <h3>What kids measure</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>What</th><th>Tool</th><th>Unit</th><th>How to read it right</th></tr></thead>
+              <tbody>
+                <tr><td>Cost</td><td>token sheet: stick 2, straw 1, glue dot or 10 cm tape 1, 50 cm string 1</td><td>tokens</td><td>count before building, hand tokens to the shopkeeper</td></tr>
+                <tr><td>Bridge mass</td><td>kitchen scale</td><td>g</td><td>weigh the finished bridge, dry</td></tr>
+                <tr><td>Load held</td><td>kitchen scale: weigh the bucket when it fails</td><td>g</td><td>add sand one scoop at a time, pause two seconds between scoops</td></tr>
+                <tr><td>Span and sag</td><td>30 cm ruler</td><td>cm</td><td>measure the gap once at set-up, sag at the middle before failure</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure>
+          <svg viewBox="0 0 400 220" role="img" aria-label="Side view of the bridge test rig">
+            <rect x="0" y="0" width="400" height="220" fill="var(--tint)" rx="12"/>
+            <rect x="40" y="110" width="110" height="70" fill="var(--paper)" stroke="var(--fg)" stroke-width="2"/>
+            <rect x="250" y="110" width="110" height="70" fill="var(--paper)" stroke="var(--fg)" stroke-width="2"/>
+            <text x="95" y="150" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Nunito, sans-serif">block</text>
+            <text x="305" y="150" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Nunito, sans-serif">block</text>
+            <line x1="150" y1="118" x2="250" y2="118" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+            <text x="160" y="132" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Nunito, sans-serif">30 cm gap</text>
+            <polyline points="120,110 200,80 280,110" fill="none" stroke="var(--grass)" stroke-width="4"/>
+            <line x1="120" y1="110" x2="280" y2="110" stroke="var(--grass)" stroke-width="4"/>
+            <line x1="160" y1="110" x2="200" y2="80" stroke="var(--grass)" stroke-width="3"/>
+            <line x1="240" y1="110" x2="200" y2="80" stroke="var(--grass)" stroke-width="3"/>
+            <line x1="200" y1="110" x2="200" y2="150" stroke="var(--fg)" stroke-width="2"/>
+            <rect x="182" y="150" width="36" height="34" fill="var(--sun)" stroke="var(--fg)" stroke-width="2" rx="3"/>
+            <text x="200" y="172" text-anchor="middle" font-size="11" fill="#1e2a4a" font-family="Nunito, sans-serif">sand</text>
+            <rect x="160" y="190" width="80" height="18" fill="var(--paper)" stroke="var(--fg)" stroke-width="1.5"/>
+            <text x="200" y="203" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Nunito, sans-serif">catch box</text>
+            <text x="200" y="40" text-anchor="middle" font-size="13" fill="var(--fg)" font-family="Fredoka, sans-serif">bucket hangs from the middle on an S-hook</text>
+          </svg>
+          <figcaption>Side view. Two equal blocks, bridge resting 5 cm on each, bucket on an S-hook at mid-span, box underneath.</figcaption>
+        </figure>
+      </div>
+      <h3>Set up</h3>
+      <ol>
+        <li>Two equal blocks or boxes 30 cm apart, taped to the table. Catch box on the floor between them.</li>
+        <li>A "shop" tray: sticks, straws, string and tape with prices on a sign. Glue gun station run by a helper.</li>
+        <li>Scale on the test table. Bucket, S-hook, sand and a scoop. Weigh the empty bucket and write it on the whiteboard.</li>
+        <li>Sketch sheet per team: the site's Bridge Builder on a tablet can be used to try a shape first, but the token prices here are the ones that count.</li>
+      </ol>
+      <div class="three">
+        <div class="tier"><b>Ages 6 to 9</b> No budget. Build, weigh, load until it breaks, cheer. Card asks: what broke first, where?</div>
+        <div class="tier"><b>Ages 10 to 16</b> 40 tokens. Cost the sketch before buying. Score = load ÷ tokens. One rebuild allowed if tokens are left.</div>
+        <div class="tier"><b>Talk point</b> Triangles do not change shape, squares do. Doubling a stick makes it much stiffer than twice as stiff.</div>
+      </div>
+      <h3>Scoring</h3>
+      <p>Grams held divided by tokens spent, rounded to a whole number. A bridge that sags more than 2 cm before failure loses 10%.</p>
+
+      <div class="card">
+        <div class="card-title"><h3>Booth 4 build card</h3><span class="pill">Team ______________ · Budget 40 tokens</span></div>
+        <div class="blanks">
+          <div class="blank">Sticks ____ × 2 = ____ <span>tokens</span></div>
+          <div class="blank">Straws ____ × 1 = ____ <span>tokens</span></div>
+          <div class="blank">Glue dots / tape ____ × 1 = ____ <span>tokens</span></div>
+          <div class="blank">String ____ × 1 = ____ <span>tokens</span></div>
+          <div class="blank">Total cost ______ <span>tokens</span></div>
+          <div class="blank">Bridge mass ______ <span>g</span></div>
+        </div>
+        <div class="blanks">
+          <div class="blank">Prediction: it will hold ______ <span>g</span></div>
+          <div class="blank">Held ______ <span>g (bucket + sand − empty bucket)</span></div>
+          <div class="blank">Sag at middle ______ <span>cm</span></div>
+          <div class="blank">Score = held ÷ tokens = ______</div>
+        </div>
+        <p>What broke first, and where? ____________________________________________</p>
+        <p>If we built it again we would change: ______________________________________</p>
+      </div>
+    </section>
+
+    <!-- ============ BOOTH 5 ============ -->
+    <section class="sheet station" id="s5" style="--c: var(--grape)">
+      <header class="st-head">
+        <div class="st-num">5</div>
+        <div>
+          <h2>Ramp car: stop at the line</h2>
+          <div class="st-meta">Ages 4–16 · Indoors, smooth floor · Lane 5 m × 1 m · 10 min per team · 2 helpers</div>
+        </div>
+      </header>
+      <div class="two">
+        <div>
+          <h3>The challenge</h3>
+          <p>A toy car rolls down a ramp and must stop inside a 30 cm strip on the floor. Too little height and it stops short, too much and it overshoots. The team tunes the release height and the ramp angle, both measured, and can add washers to the car.</p>
+          <h3>What kids measure</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>What</th><th>Tool</th><th>Unit</th><th>How to read it right</th></tr></thead>
+              <tbody>
+                <tr><td>Ramp angle</td><td>angle gauge against the plank's side, protractor on the floor to check</td><td>°</td><td>corner at the top end of the plank, string hangs beside it</td></tr>
+                <tr><td>Release height</td><td>30 cm ruler standing on the floor beside the ramp</td><td>cm</td><td>measure to the car's front axle, release without a push</td></tr>
+                <tr><td>Car mass</td><td>kitchen scale</td><td>g</td><td>weigh with the washers taped on</td></tr>
+                <tr><td>Stop distance</td><td>5 m tape from the ramp's bottom edge</td><td>cm</td><td>front bumper, after it has fully stopped</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure class="layout" data-lane='{"len":5,"w":1,"zones":[[2.35,2.65,"STOP STRIP"]],"launch":"ramp","safety":0,"tape":"tape"}'>
+          <figcaption>Top view. Ramp foot at 0 m, tape along the lane, 30 cm stop strip centred at 2.5 m. Move it after a test roll.</figcaption>
+        </figure>
+      </div>
+      <h3>Set up</h3>
+      <ol>
+        <li>Plank on the hinged stand. Mark release heights on the plank with tape every 5 cm so the youngest tier can use the marks.</li>
+        <li>Tape the 5 m tape from the bottom of the ramp. Roll a car from 20 cm and put the stop strip where it stops, then move it 50 cm further.</li>
+        <li>Tape the angle gauge to the plank's side so its string hangs below. Three angle stops on the stand: 15°, 25°, 35°.</li>
+      </ol>
+      <div class="three">
+        <div class="tier"><b>Ages 4 to 7</b> Angle fixed. Release from the low, middle or high tape mark. Did it stop before, in, or after the strip? Circle the picture.</div>
+        <div class="tier"><b>Ages 8 to 11</b> Angle fixed. Height in cm, stop distance in cm, five rows, dots on the grid. Then "stop at 3 m" in one roll.</div>
+        <div class="tier"><b>Ages 12 to 16</b> Choose the angle and add mass. Draw the line through their dots and read the height for the order before rolling.</div>
+      </div>
+      <h3>Scoring</h3>
+      <p>In the strip 10, within 20 cm 6, within 50 cm 3. Customer order: 10 minus 1 per 10 cm of miss.</p>
+
+      <div class="card">
+        <div class="card-title"><h3>Booth 5 tuning card</h3><span class="pill">Team ______________ · Car mass ______ g</span></div>
+        <div class="tbl">
+          <table class="fill">
+            <thead><tr><th>Try</th><th>Angle (°)</th><th>Height (cm)</th><th>I think it stops at (cm)</th><th>Stopped at (cm)</th><th>Short / in / over</th><th>What I will change and why</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>4</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>5</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chartrow">
+          <div class="order"><b>Customer order:</b> stop at ______ cm. One roll.<br>From our line the height should be ______ cm at ______ °<br>Stopped at ______ cm · miss ______ cm · score ______</div>
+          <figure data-grid='{"x":"release height (cm)","y":"stop distance (cm)","xmax":60,"ymax":500,"xstep":10,"ystep":50}'><figcaption>One angle per grid.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOTH 6 ============ -->
+    <section class="sheet station" id="s6" style="--c: var(--sky)">
+      <header class="st-head">
+        <div class="st-num">6</div>
+        <div>
+          <h2>Paper helicopter: slowest fall</h2>
+          <div class="st-meta">Ages 4–16 · Indoors · A 2 m drop mark and a 2 m × 2 m landing square · 10 min per team · 2 helpers</div>
+        </div>
+      </header>
+      <div class="two">
+        <div>
+          <h3>The challenge</h3>
+          <p>Cut a paper helicopter from the template, fold the blades, add a clip. Drop it from the 2 m mark and time the fall. Longer blades spin slower but wobble; more clips fall faster but straighter. Find the slowest one, then make one that takes exactly two seconds.</p>
+          <h3>What kids measure</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>What</th><th>Tool</th><th>Unit</th><th>How to read it right</th></tr></thead>
+              <tbody>
+                <tr><td>Blade length</td><td>30 cm ruler on the template before cutting</td><td>cm</td><td>from the fold line to the tip</td></tr>
+                <tr><td>Blade width</td><td>ruler</td><td>cm</td><td>the template has 2, 3 and 4 cm options</td></tr>
+                <tr><td>Weight</td><td>count of paper clips, scale for the 12+ tier</td><td>clips or g</td><td>clips on the body, never on a blade</td></tr>
+                <tr><td>Drop height</td><td>tape mark on the wall or pole</td><td>m</td><td>arm out, helicopter's bottom at the mark, let go, no throw</td></tr>
+                <tr><td>Fall time</td><td>stopwatch, three drops</td><td>s</td><td>start on release, stop on touchdown, write all three, then average</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure>
+          <svg viewBox="0 0 400 220" role="img" aria-label="Side view of the helicopter drop">
+            <rect x="0" y="0" width="400" height="220" fill="var(--tint)" rx="12"/>
+            <line x1="60" y1="20" x2="60" y2="200" stroke="var(--fg)" stroke-width="3"/>
+            <line x1="48" y1="40" x2="72" y2="40" stroke="var(--rocket)" stroke-width="4"/>
+            <text x="80" y="44" font-size="12" fill="var(--fg)" font-family="Nunito, sans-serif">2 m drop mark, taped to a pole or wall</text>
+            <line x1="40" y1="200" x2="360" y2="200" stroke="var(--fg)" stroke-width="2"/>
+            <rect x="140" y="196" width="180" height="8" fill="var(--sky)"/>
+            <text x="230" y="215" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Nunito, sans-serif">landing square, 2 m × 2 m, chalk or tape</text>
+            <g transform="translate(230,70)">
+              <rect x="-4" y="0" width="8" height="40" fill="var(--paper)" stroke="var(--fg)" stroke-width="1.5"/>
+              <rect x="-26" y="-10" width="22" height="7" fill="var(--paper)" stroke="var(--fg)" stroke-width="1.5" transform="rotate(-18)"/>
+              <rect x="4" y="-10" width="22" height="7" fill="var(--paper)" stroke="var(--fg)" stroke-width="1.5" transform="rotate(18)"/>
+              <rect x="-6" y="40" width="12" height="6" fill="var(--muted)"/>
+            </g>
+            <text x="230" y="165" text-anchor="middle" font-size="12" fill="var(--muted)" font-family="Nunito, sans-serif">one kid drops, one times, one records; rotate</text>
+            <rect x="320" y="166" width="40" height="30" fill="var(--paper)" stroke="var(--fg)" stroke-width="1.5"/>
+            <text x="340" y="160" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Nunito, sans-serif">step stool</text>
+          </svg>
+          <figcaption>Side view. The dropper stands on a step stool with the helicopter's bottom at the 2 m mark.</figcaption>
+        </figure>
+      </div>
+      <h3>Set up</h3>
+      <ol>
+        <li>Tape a bright mark at exactly 2 m on a wall, pole or door frame, measured with the tape. Chalk the landing square below it.</li>
+        <li>Print the helicopter templates: body 3 cm × 10 cm, blades 2, 3 and 4 cm wide, fold lines marked, blade length ruled every centimetre up to 12 cm.</li>
+        <li>Scissors, clips and three stopwatches on the table. A helper demonstrates one drop and one timing.</li>
+      </ol>
+      <div class="three">
+        <div class="tier"><b>Ages 4 to 7</b> Helper cuts, kid folds and adds a clip. Race two helicopters side by side: which lands last? No stopwatch needed.</div>
+        <div class="tier"><b>Ages 8 to 11</b> Change only blade length. Three drops each at 6, 9 and 12 cm, average, dots on the grid.</div>
+        <div class="tier"><b>Ages 12 to 16</b> Any two knobs. Find the slowest, then build the two-second helicopter and prove it with three drops.</div>
+      </div>
+      <h3>Scoring</h3>
+      <p>Slowest average time on the board. Customer order: a 2.0 s helicopter, 10 points minus 1 per 0.1 s of miss on the average of three drops.</p>
+
+      <div class="card">
+        <div class="card-title"><h3>Booth 6 drop card</h3><span class="pill">Team ______________ · Drop height 2.0 m</span></div>
+        <div class="tbl">
+          <table class="fill">
+            <thead><tr><th>Design</th><th>Blade length (cm)</th><th>Blade width (cm)</th><th>Clips</th><th>Drop 1 (s)</th><th>Drop 2 (s)</th><th>Drop 3 (s)</th><th>Average (s)</th><th>Wobbly?</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>B</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>C</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>D</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="chartrow">
+          <div class="order"><b>Customer order:</b> a helicopter that takes 2.0 s. <br>Our design: blades ______ cm × ______ cm, ______ clips<br>Drops: ______ ______ ______ · average ______ s · score ______</div>
+          <figure data-grid='{"x":"blade length (cm)","y":"fall time (s)","xmax":12,"ymax":4,"xstep":2,"ystep":0.5}'><figcaption>Plot the averages.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BOOTH 7 ============ -->
+    <section class="sheet station" id="s7" style="--c: var(--grass)">
+      <header class="st-head">
+        <div class="st-num">7</div>
+        <div>
+          <h2>Foil boat: predict the coins</h2>
+          <div class="st-meta">Ages 4–16 · Table with a water tub · 10 min per team · 2 helpers</div>
+        </div>
+      </header>
+      <div class="two">
+        <div>
+          <h3>The challenge</h3>
+          <p>Fold a 15 cm foil square into a boat. Before it touches the water, the team writes how many coins it will hold. Then they load coins one at a time until it sinks. The score rewards a close prediction as much as a big number, so round two is about predicting better, not just building bigger.</p>
+          <h3>What kids measure</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>What</th><th>Tool</th><th>Unit</th><th>How to read it right</th></tr></thead>
+              <tbody>
+                <tr><td>Foil square</td><td>printed 15 × 15 cm template, ruler</td><td>cm</td><td>everyone starts with the same sheet</td></tr>
+                <tr><td>Base</td><td>ruler</td><td>cm × cm</td><td>measure the flat bottom after folding</td></tr>
+                <tr><td>Wall height</td><td>ruler</td><td>cm</td><td>lowest wall counts, water comes over there first</td></tr>
+                <tr><td>Coin mass</td><td>scale: weigh ten coins, divide by ten</td><td>g</td><td>done once at set-up, written on the board</td></tr>
+                <tr><td>Coins held</td><td>count</td><td>coins</td><td>the last coin that stayed dry on top counts</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <figure>
+          <svg viewBox="0 0 400 220" role="img" aria-label="Top view of the boat table">
+            <rect x="0" y="0" width="400" height="220" fill="var(--tint)" rx="12"/>
+            <rect x="30" y="30" width="340" height="160" fill="var(--paper)" stroke="var(--fg)" stroke-width="2" rx="6"/>
+            <rect x="50" y="50" width="150" height="120" fill="var(--sky)" opacity="0.55" stroke="var(--fg)" stroke-width="2" rx="8"/>
+            <text x="125" y="115" text-anchor="middle" font-size="12" fill="#1e2a4a" font-family="Nunito, sans-serif">water tub, 40 × 30 cm</text>
+            <rect x="220" y="50" width="60" height="40" fill="var(--paper)" stroke="var(--fg)" stroke-width="1.5"/>
+            <text x="250" y="74" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Nunito, sans-serif">scale</text>
+            <rect x="295" y="50" width="60" height="40" fill="var(--sun)" stroke="var(--fg)" stroke-width="1.5"/>
+            <text x="325" y="74" text-anchor="middle" font-size="10" fill="#1e2a4a" font-family="Nunito, sans-serif">coins</text>
+            <rect x="220" y="110" width="135" height="55" fill="var(--paper)" stroke="var(--fg)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <text x="287" y="135" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Nunito, sans-serif">foil squares, rulers,</text>
+            <text x="287" y="150" text-anchor="middle" font-size="10" fill="var(--muted)" font-family="Nunito, sans-serif">towels, cards</text>
+            <text x="200" y="208" text-anchor="middle" font-size="11" fill="var(--muted)" font-family="Nunito, sans-serif">tray under the tub, towel on the floor</text>
+          </svg>
+          <figcaption>Top view of the table. Tub on a tray, scale and coins on the dry side.</figcaption>
+        </figure>
+      </div>
+      <h3>Set up</h3>
+      <ol>
+        <li>Tub two-thirds full on a tray. Towels. Weigh ten coins, write the mass of one coin on the whiteboard.</li>
+        <li>Cut a stack of 15 cm foil squares using the template so every boat starts equal.</li>
+        <li>A sinking line: the boat counts as sunk when water comes over any wall. Say it before the first coin.</li>
+      </ol>
+      <div class="three">
+        <div class="tier"><b>Ages 4 to 7</b> Guess a number, load coins, count aloud. Second boat: taller walls or wider bottom, guess again.</div>
+        <div class="tier"><b>Ages 8 to 11</b> Measure base and wall height, predict, test, then build a second boat to beat their own prediction error.</div>
+        <div class="tier"><b>Ages 12 to 16</b> Predict from the numbers: base area × wall height in cm³ is the grams of water it can push aside; divide by one coin's mass. Compare with the test.</div>
+      </div>
+      <h3>Scoring</h3>
+      <p>Coins held, plus a bonus of 10 minus the prediction error in coins, never below zero. The bonus is what makes round two interesting.</p>
+
+      <div class="card">
+        <div class="card-title"><h3>Booth 7 prediction card</h3><span class="pill">Team ______________ · One coin = ______ g</span></div>
+        <div class="tbl">
+          <table class="fill">
+            <thead><tr><th>Boat</th><th>Base (cm × cm)</th><th>Wall height (cm)</th><th>Volume (cm³)</th><th>Prediction (coins)</th><th>Held (coins)</th><th>Error</th><th>What we changed</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>2</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>3</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Which number did our prediction get most wrong, and why? ________________________________________</p>
+      </div>
+    </section>
+
+    <!-- ============ ANGLE GAUGE ============ -->
+    <section class="sheet" id="gauge">
+      <div class="eyebrow">Printable · print at 100% on card</div>
+      <h2>Angle gauge with a plumb line</h2>
+      <p class="lede">One tool for every angle at the fair: the rocket rail, the stomp tube, the catapult arm and the ramp. Kids hold it, kids read it.</p>
+      <div class="two">
+        <div>
+          <h3>Make it</h3>
+          <ol>
+            <li>Print this page at 100% scale. The check bar below the gauge must measure exactly 100 mm with a ruler.</li>
+            <li>Glue it to card or laminate it. Cut along the outer edge.</li>
+            <li>Punch a hole at the corner marked ⊕. Tie 20 cm of thread through it with an M8 nut on the end.</li>
+          </ol>
+          <h3>Read it</h3>
+          <ol>
+            <li>Hold the gauge flat against the side of the tube, arm or plank, long straight edge along it, with the corner at the <b>top end</b>, so the quarter circle hangs underneath. If the printed face points away from you, walk round to the other side.</li>
+            <li>Let the string hang still, inside the quarter circle.</li>
+            <li>Read the number where the string crosses the arc. That is the angle from the ground.</li>
+          </ol>
+        </div>
+        <div>
+          <h3>Check it</h3>
+          <p>Flat on the floor it reads 0°, standing straight up it reads 90°. For ages 12 and up, also check the same angle with a plastic protractor and talk about why the two readings differ by a degree.</p>
+          <h3>Where it is used</h3>
+          <ul>
+            <li>Booth 1: on the water rocket launch rail.</li>
+            <li>Booth 2: taped to the stomp rocket tube.</li>
+            <li>Booth 3: against the catapult arm at pull-back.</li>
+            <li>Booth 5: against the side of the ramp plank.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="gauge-wrap">
+        <figure id="gauge-fig"><figcaption>Quarter-circle gauge, radius 80 mm. Labels every 10°, ticks every 1°. Cut along the outer edge.</figcaption></figure>
+        <svg width="110mm" height="14mm" viewBox="0 0 110 14" role="img" aria-label="100 mm check bar">
+          <rect x="5" y="4" width="100" height="6" fill="none" stroke="var(--fg)" stroke-width="0.6"/>
+          <line x1="55" y1="4" x2="55" y2="10" stroke="var(--fg)" stroke-width="0.4"/>
+          <text x="55" y="2.8" text-anchor="middle" font-size="3" fill="var(--fg)" font-family="Nunito, sans-serif">this bar is 100 mm when printed at 100%</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ============ TRIAL CARD ============ -->
+    <section class="sheet" id="trial">
+      <div class="eyebrow">Printable · any booth</div>
+      <h2>Trial card</h2>
+      <p class="lede">The same five boxes at every booth. Print forty per booth; the booth cards above are the detailed version for the older tiers.</p>
+      <div class="card">
+        <div class="card-title"><h3>Booth ______ · Team ______________</h3><span class="pill">Try number ____ of 5</span></div>
+        <div class="blanks" style="grid-template-columns: 1fr 1fr">
+          <div><b>1. Predict.</b> I think it will ____________________________<br><br>because ______________________________________</div>
+          <div><b>2. Set.</b> Knob A ________ = ______ <span class="note">(unit)</span><br>Knob B ________ = ______<br>Knob C ________ = ______</div>
+          <div><b>3. Measure.</b> Result ______ <span class="note">(unit)</span> read by ______________<br>Tool used: ____________________</div>
+          <div><b>4. Record.</b> Compared with my prediction it was: higher / lower / about right</div>
+        </div>
+        <p><b>5. Change one thing.</b> Next try I will change ______________ from ______ to ______ because __________________________________________________</p>
+        <p class="note">Helper initials ______ · Bonus try earned for the reason above: yes / no</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><h3>Picture card for ages 4 to 7</h3><span class="pill">Circle one in each row</span></div>
+        <div class="tbl">
+          <table class="fill">
+            <thead><tr><th>Setting</th><th>Small</th><th>Medium</th><th>Big</th><th>What happened?</th></tr></thead>
+            <tbody>
+              <tr><td>Angle</td><td>◔ low</td><td>◑ middle</td><td>◕ high</td><td>short · just right · too far</td></tr>
+              <tr><td>Push / stomp / height</td><td>●</td><td>●●</td><td>●●●</td><td>short · just right · too far</td></tr>
+              <tr><td>Next time I will make it</td><td>smaller</td><td>same</td><td>bigger</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RANGE MARKERS ============ -->
+    <section class="sheet" id="markers">
+      <div class="eyebrow">Printable · six per sheet, cut and laminate</div>
+      <h2>Range markers</h2>
+      <p class="lede">Stand one at each metre along the tape so kids can read a landing from a distance, then confirm on the tape.</p>
+      <div class="markers">
+        <div class="marker cut">1<small>metre</small></div><div class="marker cut">2<small>metres</small></div>
+        <div class="marker cut">3<small>metres</small></div><div class="marker cut">4<small>metres</small></div>
+        <div class="marker cut">5<small>metres</small></div><div class="marker cut">6<small>metres</small></div>
+        <div class="marker cut">7<small>metres</small></div><div class="marker cut">8<small>metres</small></div>
+        <div class="marker cut">9<small>metres</small></div><div class="marker cut">10<small>metres</small></div>
+        <div class="marker cut">15<small>metres</small></div><div class="marker cut">20<small>metres</small></div>
+      </div>
+      <p class="note">For the rocket lane also chalk arcs at 12, 16, 22 and 28 m after the test launches and write the number inside each arc.</p>
+    </section>
+
+    <!-- ============ TOKENS + LEADERBOARD ============ -->
+    <section class="sheet" id="tokens">
+      <div class="eyebrow">Printable · booth 4 and the 12+ tiers</div>
+      <h2>Tokens and leaderboard</h2>
+      <p class="lede">Forty tokens per team at the bridge booth. Print on coloured card, or use poker chips with these prices.</p>
+      <div class="two">
+        <div>
+          <h3>Price list</h3>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>Material</th><th>Tokens</th></tr></thead>
+              <tbody>
+                <tr><td>Ice-cream stick</td><td>2</td></tr>
+                <tr><td>Drinking straw</td><td>1</td></tr>
+                <tr><td>Glue dot, or 10 cm of tape</td><td>1</td></tr>
+                <tr><td>50 cm of string</td><td>1</td></tr>
+                <tr><td>Rebuild (hand back the broken one)</td><td>5</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Tokens</h3>
+          <div class="tokens">
+            <div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div>
+            <div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div>
+            <div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div><div class="token cut">1</div>
+            <div class="token cut five">5</div><div class="token cut five">5</div><div class="token cut five">5</div><div class="token cut five">5</div><div class="token cut five">5</div><div class="token cut five">5</div>
+          </div>
+        </div>
+        <div>
+          <h3>Leaderboard · Booth ______</h3>
+          <div class="tbl">
+            <table class="fill">
+              <thead><tr><th>Rank</th><th>Team</th><th>Best score</th><th>Settings that did it</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td></td><td></td><td></td></tr>
+                <tr><td>2</td><td></td><td></td><td></td></tr>
+                <tr><td>3</td><td></td><td></td><td></td></tr>
+                <tr><td>4</td><td></td><td></td><td></td></tr>
+                <tr><td>5</td><td></td><td></td><td></td></tr>
+                <tr><td>6</td><td></td><td></td><td></td></tr>
+                <tr><td>7</td><td></td><td></td><td></td></tr>
+                <tr><td>8</td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Write the winning settings, not just the score. The next team learns from them, and that is allowed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STALL PRICE TEST ============ -->
+    <section class="sheet" id="stall">
+      <div class="eyebrow">Take-home card · for every stall at the fair</div>
+      <h2>Price test for your own stall</h2>
+      <p class="lede">The same experiment as the booths, run on real customers. Sell the same thing at three prices in three time windows and let the numbers pick the price.</p>
+      <div class="two">
+        <div>
+          <h3>How</h3>
+          <ol>
+            <li>Pick one product. Choose a low, middle and high price, for example 20, 30 and 40 rupees.</li>
+            <li>Run each price for the same length of time, 20 minutes each. Put the price on a sign, do not haggle.</li>
+            <li>Count units sold in each window. Multiply by the price to get money in.</li>
+            <li>Circle the window with the most money in. If two are close, the higher price wins because you keep more stock.</li>
+          </ol>
+          <p class="note">Older sellers: plot units sold against price. The line slopes down. Where price × units is biggest is your answer, and it is usually not the cheapest price.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><h3>Stall ______________</h3><span class="pill">Product ______________</span></div>
+          <div class="tbl">
+            <table class="fill">
+              <thead><tr><th>Window</th><th>Price (₹)</th><th>Units sold</th><th>Money in (₹)</th><th>People who asked but did not buy</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>2</td><td></td><td></td><td></td><td></td></tr>
+                <tr><td>3</td><td></td><td></td><td></td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Our price for the rest of the day: ₹ ______ because ______________________________</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+  (function () {
+    var NS = 'http://www.w3.org/2000/svg';
+    function el(name, attrs, text) {
+      var e = document.createElementNS(NS, name);
+      for (var k in attrs) e.setAttribute(k, attrs[k]);
+      if (text != null) e.textContent = text;
+      return e;
+    }
+
+    /* Top-view lane drawings. Length in metres maps onto a 400-wide box. */
+    function lane(fig) {
+      var cfg; try { cfg = JSON.parse(fig.getAttribute('data-lane')); } catch (e) { return; }
+      var W = 400, H = 200, left = 46, right = 24, top = 36, laneH = 96;
+      var scale = (W - left - right) / cfg.len;
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Top view of the lane' });
+      svg.appendChild(el('rect', { x: 0, y: 0, width: W, height: H, rx: 12, fill: 'var(--tint)' }));
+      svg.appendChild(el('rect', { x: left, y: top, width: W - left - right, height: laneH, fill: 'var(--paper)', stroke: 'var(--fg)', 'stroke-width': 2 }));
+      cfg.zones.forEach(function (z, i) {
+        var x = left + z[0] * scale, w = (z[1] - z[0]) * scale;
+        var main = z[2] === z[2].toUpperCase();
+        svg.appendChild(el('rect', { x: x, y: top + 2, width: w, height: laneH - 4, fill: main ? 'var(--c)' : 'var(--sun)', opacity: main ? 0.85 : 0.45 }));
+        svg.appendChild(el('text', { x: x + w / 2, y: top + laneH / 2 + 4, 'text-anchor': 'middle', 'font-size': 10, 'font-family': 'Fredoka, sans-serif', fill: '#1e2a4a' }, z[2]));
+      });
+      /* launch position */
+      svg.appendChild(el('rect', { x: left - 10, y: top + laneH / 2 - 14, width: 20, height: 28, rx: 4, fill: 'var(--c)', stroke: 'var(--fg)', 'stroke-width': 1.5 }));
+      svg.appendChild(el('text', { x: left, y: top + laneH + 16, 'text-anchor': 'middle', 'font-size': 10, 'font-family': 'Nunito, sans-serif', fill: 'var(--fg)' }, cfg.launch + ' · 0 m'));
+      if (cfg.safety) {
+        svg.appendChild(el('line', { x1: left - 30, y1: top - 10, x2: left - 30, y2: top + laneH + 10, stroke: 'var(--rocket)', 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+        svg.appendChild(el('text', { x: left - 34, y: top + laneH / 2, 'text-anchor': 'middle', 'font-size': 9, 'font-family': 'Nunito, sans-serif', fill: 'var(--rocket)', transform: 'rotate(-90 ' + (left - 34) + ' ' + (top + laneH / 2) + ')' }, 'safety line ' + cfg.safety + ' m back'));
+      }
+      /* tape with metre ticks */
+      var ty = top + laneH + 30;
+      svg.appendChild(el('line', { x1: left, y1: ty, x2: W - right, y2: ty, stroke: 'var(--fg)', 'stroke-width': 2 }));
+      var step = cfg.len > 12 ? 5 : 1;
+      for (var m = 0; m <= cfg.len; m += step) {
+        var x = left + m * scale;
+        svg.appendChild(el('line', { x1: x, y1: ty - 5, x2: x, y2: ty + 5, stroke: 'var(--fg)', 'stroke-width': 1.5 }));
+        svg.appendChild(el('text', { x: x, y: ty + 18, 'text-anchor': 'middle', 'font-size': 9, 'font-family': 'Nunito, sans-serif', fill: 'var(--muted)' }, m + ''));
+      }
+      svg.appendChild(el('text', { x: W - right, y: ty - 10, 'text-anchor': 'end', 'font-size': 9, 'font-family': 'Nunito, sans-serif', fill: 'var(--muted)' }, cfg.tape + ' along this edge, metres'));
+      svg.appendChild(el('text', { x: left + 8, y: top - 10, 'font-size': 10, 'font-family': 'Nunito, sans-serif', fill: 'var(--muted)' }, 'lane ' + cfg.len + ' m × ' + cfg.w + ' m'));
+      fig.insertBefore(svg, fig.firstChild);
+    }
+
+    /* Blank chart grids for the calibration cards. */
+    function grid(fig) {
+      var cfg; try { cfg = JSON.parse(fig.getAttribute('data-grid')); } catch (e) { return; }
+      var W = 260, H = 200, l = 44, b = 34, t = 10, r = 10;
+      var pw = W - l - r, ph = H - t - b;
+      var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': 'Blank chart grid' });
+      svg.appendChild(el('rect', { x: l, y: t, width: pw, height: ph, fill: 'var(--paper)', stroke: 'var(--fg)', 'stroke-width': 1.2 }));
+      var nx = Math.round(cfg.xmax / cfg.xstep), ny = Math.round(cfg.ymax / cfg.ystep);
+      for (var i = 0; i <= nx; i++) {
+        var x = l + pw * i / nx;
+        svg.appendChild(el('line', { x1: x, y1: t, x2: x, y2: t + ph, stroke: 'var(--line)', 'stroke-width': 0.8 }));
+        svg.appendChild(el('text', { x: x, y: t + ph + 12, 'text-anchor': 'middle', 'font-size': 7.5, 'font-family': 'Nunito, sans-serif', fill: 'var(--muted)' }, String(Math.round(cfg.xstep * i * 100) / 100)));
+      }
+      for (var j = 0; j <= ny; j++) {
+        var y = t + ph - ph * j / ny;
+        svg.appendChild(el('line', { x1: l, y1: y, x2: l + pw, y2: y, stroke: 'var(--line)', 'stroke-width': 0.8 }));
+        svg.appendChild(el('text', { x: l - 4, y: y + 3, 'text-anchor': 'end', 'font-size': 7.5, 'font-family': 'Nunito, sans-serif', fill: 'var(--muted)' }, String(Math.round(cfg.ystep * j * 100) / 100)));
+      }
+      svg.appendChild(el('text', { x: l + pw / 2, y: H - 4, 'text-anchor': 'middle', 'font-size': 8.5, 'font-family': 'Fredoka, sans-serif', fill: 'var(--fg)' }, cfg.x));
+      svg.appendChild(el('text', { x: 10, y: t + ph / 2, 'text-anchor': 'middle', 'font-size': 8.5, 'font-family': 'Fredoka, sans-serif', fill: 'var(--fg)', transform: 'rotate(-90 10 ' + (t + ph / 2) + ')' }, cfg.y));
+      fig.insertBefore(svg, fig.firstChild);
+    }
+
+    /* The angle gauge: a quarter circle drawn in millimetres so it prints to scale. */
+    function gauge(fig) {
+      var R = 80, pad = 12, size = R + pad * 2;
+      var svg = el('svg', { width: size + 'mm', height: size + 'mm', viewBox: '0 0 ' + size + ' ' + size, role: 'img', 'aria-label': 'Quarter-circle angle gauge' });
+      var ox = pad, oy = pad; /* corner at top-left; straight edge along the top, arc below-right */
+      var d = 'M ' + ox + ' ' + oy + ' L ' + (ox + R) + ' ' + oy + ' A ' + R + ' ' + R + ' 0 0 1 ' + ox + ' ' + (oy + R) + ' Z';
+      svg.appendChild(el('path', { d: d, fill: '#ffffff', stroke: '#1e2a4a', 'stroke-width': 0.5 }));
+      /* 0° at the vertical edge (string hangs here when the tool is flat), 90° at the top edge */
+      for (var a = 0; a <= 90; a++) {
+        var rad = a * Math.PI / 180; /* 0° -> straight down the vertical edge, 90° -> along the top edge */
+        var len = a % 10 === 0 ? 8 : a % 5 === 0 ? 5 : 2.5;
+        var x1 = ox + Math.sin(rad) * R, y1 = oy + Math.cos(rad) * R;
+        var x2 = ox + Math.sin(rad) * (R - len), y2 = oy + Math.cos(rad) * (R - len);
+        svg.appendChild(el('line', { x1: x1, y1: y1, x2: x2, y2: y2, stroke: '#1e2a4a', 'stroke-width': a % 10 === 0 ? 0.5 : 0.3 }));
+        if (a % 10 === 0) {
+          var lx = ox + Math.sin(rad) * (R - 13), ly = oy + Math.cos(rad) * (R - 13);
+          svg.appendChild(el('text', { x: lx, y: ly + 1.6, 'text-anchor': 'middle', 'font-size': 4.2, 'font-family': 'Fredoka, Nunito, sans-serif', 'font-weight': 600, fill: '#1e2a4a' }, a + '°'));
+        }
+      }
+      /* plumb hole and labels */
+      svg.appendChild(el('circle', { cx: ox + 4, cy: oy + 4, r: 1.6, fill: 'none', stroke: '#1e2a4a', 'stroke-width': 0.5 }));
+      svg.appendChild(el('text', { x: ox + 8, y: oy + 6, 'font-size': 3.2, 'font-family': 'Nunito, sans-serif', fill: '#1e2a4a' }, '⊕ hole for the string'));
+      svg.appendChild(el('text', { x: ox + R / 2, y: oy - 3, 'text-anchor': 'middle', 'font-size': 3.4, 'font-family': 'Fredoka, Nunito, sans-serif', fill: '#1e2a4a' }, 'THIS EDGE ALONG THE TUBE, ARM OR PLANK'));
+      svg.appendChild(el('text', { x: ox + R / 2, y: oy - 7.5, 'text-anchor': 'middle', 'font-size': 2.8, 'font-family': 'Nunito, sans-serif', fill: '#4a5578' }, 'corner at the top end · the quarter circle hangs below'));
+      svg.appendChild(el('text', { x: ox - 3, y: oy + R / 2, 'text-anchor': 'middle', 'font-size': 3.2, 'font-family': 'Nunito, sans-serif', fill: '#1e2a4a', transform: 'rotate(-90 ' + (ox - 3) + ' ' + (oy + R / 2) + ')' }, 'string here = 0° (flat)'));
+      svg.appendChild(el('text', { x: ox + 9, y: oy + 20, 'font-size': 4, 'font-family': 'Fredoka, Nunito, sans-serif', 'font-weight': 600, fill: '#1e2a4a' }, 'Builders of Tomorrow'));
+      svg.appendChild(el('text', { x: ox + 9, y: oy + 25, 'font-size': 2.8, 'font-family': 'Nunito, sans-serif', fill: '#4a5578' }, 'angle gauge · read at the string'));
+      fig.insertBefore(svg, fig.firstChild);
+    }
+
+    document.querySelectorAll('figure[data-lane]').forEach(lane);
+    document.querySelectorAll('figure[data-grid]').forEach(grid);
+    var g = document.getElementById('gauge-fig'); if (g) gauge(g);
+  })();
+</script>
