@@ -1,0 +1,549 @@
+<title>Fair Science Posters</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<style>
+  /* Layout: eight A3 portrait posters, one per sheet, scaled to fit on screen and printed at true size. */
+  :root {
+    --bg: #fff8ec; --fg: #1e2a4a; --muted: #4a5578; --paper: #ffffff;
+    --ink: #1e2a4a; --ink-soft: #4a5578; --cream: #fff8ec; --tint: #fdf3dd;
+    --rocket: #ff6b6b; --sun: #ffd93d; --sky: #4cc9f0; --grass: #6bcb77; --grape: #845ec2;
+    --display: 'Fredoka', ui-rounded, 'Nunito', system-ui, sans-serif;
+    --body: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #131a2c; --fg: #f3efe6; --muted: #b9c0d4; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #131a2c; --fg: #f3efe6; --muted: #b9c0d4; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--body); margin: 0;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px;
+  }
+  .intro { max-width: 1123px; margin: 0 auto 20px; }
+  .intro h1 { font-family: var(--display); font-size: 2rem; margin: 0 0 6px; }
+  .intro p { color: var(--muted); margin: 0; max-width: 70ch; }
+  .stack { display: grid; gap: 28px; max-width: 1123px; margin: 0 auto; }
+  .frame { width: 100%; overflow: hidden; }
+  .poster {
+    width: 297mm; height: 419.5mm; background: var(--paper); color: var(--ink); overflow: hidden; position: relative;
+    transform-origin: top left; display: flex; flex-direction: column; padding: 40px 52px 32px; gap: 18px;
+    box-shadow: 0 10px 0 rgba(30, 42, 74, .15);
+  }
+  .p-head { display: flex; flex-direction: column; gap: 10px; border-bottom: 10px solid var(--c); padding-bottom: 22px; }
+  .p-chip { align-self: flex-start; background: var(--c); color: #1e2a4a; font-family: var(--display); font-weight: 700; font-size: 30px; padding: 6px 22px; border-radius: 999px; letter-spacing: .02em; }
+  .p-head h1 { font-family: var(--display); font-weight: 700; font-size: 88px; line-height: 1.02; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  .p-sub { font-size: 30px; color: var(--ink-soft); margin: 0; font-weight: 600; }
+  .p-art { margin: 0; background: var(--tint); border-radius: 36px; padding: 14px 24px; }
+  .p-art svg { width: 100%; height: 505px; display: block; }
+  .p-ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+  .idea { border-top: 8px solid var(--c); padding-top: 12px; }
+  .idea b { display: block; font-family: var(--display); font-weight: 600; font-size: 36px; line-height: 1.1; margin-bottom: 8px; }
+  .idea p { margin: 0; font-size: 25px; line-height: 1.32; }
+  .p-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 22px; margin-top: auto; }
+  .p-try, .p-math { border-radius: 28px; padding: 18px 24px; font-size: 24px; line-height: 1.3; }
+  .p-try { background: var(--c); color: #1e2a4a; }
+  .p-math { background: var(--ink); color: #fff8ec; }
+  .p-try b, .p-math b { display: block; font-family: var(--display); font-size: 28px; margin-bottom: 4px; }
+  .p-math .eq { font-family: var(--display); font-size: 34px; margin: 4px 0 6px; letter-spacing: .01em; }
+  .p-foot { display: flex; justify-content: space-between; font-size: 22px; color: var(--ink-soft); font-family: var(--display); }
+  .p-foot span:last-child { font-family: var(--body); }
+  /* Illustration text shares the poster's fonts. */
+  .p-art text { font-family: 'Nunito', sans-serif; }
+  .p-art .lab { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 600; }
+  @media print {
+    @page { size: 297mm 420mm; margin: 0; }
+    :root { --bg: #fff; --fg: #1e2a4a; --muted: #4a5578; }
+    body { padding: 0; }
+    .intro { display: none; }
+    .stack { display: block; max-width: none; }
+    .frame { height: auto !important; overflow: visible; }
+    .poster { transform: none !important; box-shadow: none; break-after: page; }
+    .poster:last-child { break-after: auto; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+
+<div class="intro">
+  <h1>Fair Science Posters</h1>
+  <p>Eight A3 posters for the booths: one per challenge and one on how to run a fair test. Big type for reading from two metres, three ideas in kid language, and a corner of maths for the older builders. Print at 100% on A3.</p>
+</div>
+
+<div class="stack">
+
+<!-- ===== 1 WATER ROCKET ===== -->
+<div class="frame"><section class="poster" style="--c: var(--rocket)">
+  <header class="p-head">
+    <div class="p-chip">Booth 1 · Water rocket</div>
+    <h1>Throw water down, the rocket goes up</h1>
+    <p class="p-sub">Pressure, push, and Newton's third law</p>
+  </header>
+  <figure class="p-art">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="A bottle rocket with water at the bottom, squeezed air above, water pushed down and the rocket pushed up">
+      <defs>
+        <marker id="a1d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9fd6"/></marker>
+        <marker id="a1u" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e04e4e"/></marker>
+      </defs>
+      <!-- gauge -->
+      <circle cx="170" cy="250" r="100" fill="#ffffff" stroke="#1e2a4a" stroke-width="6"/>
+      <path d="M100 300 A90 90 0 1 1 240 300" fill="none" stroke="#1e2a4a" stroke-width="4"/>
+      <path d="M212 170 A90 90 0 0 1 240 300" fill="none" stroke="#e04e4e" stroke-width="10"/>
+      <line x1="170" y1="250" x2="225" y2="190" stroke="#1e2a4a" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="170" cy="250" r="10" fill="#1e2a4a"/>
+      <text x="170" y="330" text-anchor="middle" font-size="28" fill="#1e2a4a" class="lab">psi</text>
+      <text x="170" y="400" text-anchor="middle" font-size="30" fill="#1e2a4a" class="lab">pump to 30</text>
+      <text x="170" y="438" text-anchor="middle" font-size="26" fill="#4a5578">never past 40</text>
+      <!-- bottle rocket -->
+      <polygon points="430,130 570,130 500,30" fill="#ff6b6b" stroke="#1e2a4a" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="430" y="130" width="140" height="300" rx="18" fill="#ffffff" stroke="#1e2a4a" stroke-width="6"/>
+      <rect x="436" y="330" width="128" height="94" rx="10" fill="#4cc9f0"/>
+      <g fill="#4a5578" opacity="0.6">
+        <circle cx="470" cy="190" r="5"/><circle cx="520" cy="170" r="5"/><circle cx="545" cy="230" r="5"/><circle cx="480" cy="260" r="5"/><circle cx="530" cy="300" r="5"/><circle cx="455" cy="300" r="5"/><circle cx="500" cy="215" r="5"/>
+      </g>
+      <polygon points="430,330 370,440 430,420" fill="#ffd93d" stroke="#1e2a4a" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="570,330 630,440 570,420" fill="#ffd93d" stroke="#1e2a4a" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="480" y="430" width="40" height="40" fill="#ffffff" stroke="#1e2a4a" stroke-width="6"/>
+      <text x="418" y="200" text-anchor="end" font-size="26" fill="#4a5578">squeezed air</text>
+      <text x="418" y="380" text-anchor="end" font-size="26" fill="#2a9fd6" font-weight="700">water</text>
+      <!-- arrows -->
+      <line x1="500" y1="480" x2="500" y2="575" stroke="#2a9fd6" stroke-width="16" stroke-linecap="round" marker-end="url(#a1d)"/>
+      <text x="545" y="545" font-size="30" fill="#2a9fd6" class="lab">water pushed DOWN</text>
+      <line x1="680" y1="330" x2="680" y2="90" stroke="#e04e4e" stroke-width="16" stroke-linecap="round" marker-end="url(#a1u)"/>
+      <text x="710" y="215" font-size="30" fill="#e04e4e" class="lab">rocket pushed UP</text>
+      <text x="710" y="255" font-size="24" fill="#4a5578">same size push,</text>
+      <text x="710" y="285" font-size="24" fill="#4a5578">opposite direction</text>
+    </svg>
+  </figure>
+  <div class="p-ideas">
+    <div class="idea"><b>Squeezed air pushes</b><p>Every pump stroke squeezes more air into the bottle. Squeezed air pushes hard on the water, looking for a way out.</p></div>
+    <div class="idea"><b>Push one way, go the other</b><p>The rocket throws water down. So the water throws the rocket up. Every push gets a push back, the same size.</p></div>
+    <div class="idea"><b>Water is the stuff you throw</b><p>No water, nothing to throw. All water, no air to push. About one third full flies best. Test it.</p></div>
+  </div>
+  <div class="p-bottom">
+    <div class="p-try"><b>Try it at this booth</b>Change only the water first. Then only the pressure. Write both down before you pull the cord.</div>
+    <div class="p-math"><b>Big builders' corner</b><div class="eq">push = pressure × nozzle area</div>At 40 psi through a 22 mm nozzle that is about 105 newtons, the weight of a 10 kg bag, for a fraction of a second.</div>
+  </div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Ascent I-Tech</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 2 STOMP ROCKET / ANGLES ===== -->
+<div class="frame"><section class="poster" style="--c: var(--sky)">
+  <header class="p-head">
+    <div class="p-chip">Booth 2 · Stomp rocket</div>
+    <h1>Which angle flies the furthest?</h1>
+    <p class="p-sub">Launch angle, gravity, and the curve every rocket follows</p>
+  </header>
+  <figure class="p-art">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="Three flight paths from one launcher at 30, 45 and 60 degrees; 45 degrees lands furthest">
+      <defs>
+        <marker id="a2g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+      </defs>
+      <line x1="60" y1="520" x2="960" y2="520" stroke="#1e2a4a" stroke-width="6"/>
+      <path d="M120 520 Q457 -360 795 520" fill="none" stroke="#845ec2" stroke-width="9" stroke-dasharray="18 12"/>
+      <path d="M120 520 Q510 -66 900 520" fill="none" stroke="#e04e4e" stroke-width="12"/>
+      <path d="M120 520 Q457 226 795 520" fill="none" stroke="#2a9fd6" stroke-width="9" stroke-dasharray="18 12"/>
+      <text x="457" y="60" text-anchor="middle" font-size="30" fill="#845ec2" class="lab">60°: highest, not furthest</text>
+      <text x="520" y="205" text-anchor="middle" font-size="32" fill="#e04e4e" class="lab">45°: furthest</text>
+      <text x="457" y="355" text-anchor="middle" font-size="30" fill="#2a9fd6" class="lab">30°: lands early</text>
+      <!-- launcher and protractor -->
+      <path d="M120 520 A110 110 0 0 1 230 410" fill="none" stroke="#1e2a4a" stroke-width="4" stroke-dasharray="6 6"/>
+      <line x1="120" y1="520" x2="215" y2="425" stroke="#1e2a4a" stroke-width="14" stroke-linecap="round"/>
+      <text x="200" y="500" font-size="26" fill="#1e2a4a" class="lab">45°</text>
+      <rect x="80" y="520" width="80" height="26" rx="6" fill="#4cc9f0" stroke="#1e2a4a" stroke-width="4"/>
+      <!-- landing marks -->
+      <circle cx="795" cy="520" r="12" fill="#845ec2"/>
+      <circle cx="900" cy="520" r="14" fill="#e04e4e"/>
+      <text x="795" y="565" text-anchor="middle" font-size="24" fill="#4a5578">30° and 60° land here</text>
+      <text x="900" y="595" text-anchor="middle" font-size="24" fill="#e04e4e" font-weight="700">45° lands here</text>
+      <!-- gravity -->
+      <line x1="930" y1="120" x2="930" y2="300" stroke="#1e2a4a" stroke-width="10" stroke-linecap="round" marker-end="url(#a2g)"/>
+      <text x="930" y="95" text-anchor="middle" font-size="26" fill="#1e2a4a" class="lab">gravity</text>
+      <text x="930" y="340" text-anchor="middle" font-size="22" fill="#4a5578">pulls down</text>
+      <text x="930" y="368" text-anchor="middle" font-size="22" fill="#4a5578">the whole way</text>
+    </svg>
+  </figure>
+  <div class="p-ideas">
+    <div class="idea"><b>Up and along</b><p>A launch angle splits the push into UP and ALONG. Steep means lots of up. Flat means lots of along.</p></div>
+    <div class="idea"><b>45° is the sweet spot</b><p>Too flat and it hits the ground early. Too steep and it goes high but comes down close. Half way wins.</p></div>
+    <div class="idea"><b>Gravity never stops</b><p>The rocket is falling from the moment it leaves the tube. That is why the path is a curve, not a straight line.</p></div>
+  </div>
+  <div class="p-bottom">
+    <div class="p-try"><b>Try it at this booth</b>Same stomp every time. Launch at 30°, 45° and 60°. Mark where each one lands and compare.</div>
+    <div class="p-math"><b>Big builders' corner</b><div class="eq">range = v² × sin(2θ) ÷ g</div>sin(2θ) is biggest when 2θ = 90°, so θ = 45°. Air drag shaves a little off, so real rockets like 40° to 45°.</div>
+  </div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Ascent I-Tech</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 3 CATAPULT / CALIBRATION ===== -->
+<div class="frame"><section class="poster" style="--c: var(--sun)">
+  <header class="p-head">
+    <div class="p-chip">Booth 3 · Catapult</div>
+    <h1>Measure three, predict the fourth</h1>
+    <p class="p-sub">Calibration tables and reading between the dots</p>
+  </header>
+  <figure class="p-art">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="A chart of distance against pull-back angle with three measured dots, a line through them, and a customer order read off the line">
+      <defs>
+        <marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e04e4e"/></marker>
+      </defs>
+      <rect x="150" y="60" width="760" height="460" fill="#ffffff" stroke="#1e2a4a" stroke-width="4"/>
+      <g stroke="#e8dfc9" stroke-width="2">
+        <line x1="302" y1="60" x2="302" y2="520"/><line x1="454" y1="60" x2="454" y2="520"/><line x1="606" y1="60" x2="606" y2="520"/><line x1="758" y1="60" x2="758" y2="520"/>
+        <line x1="150" y1="175" x2="910" y2="175"/><line x1="150" y1="290" x2="910" y2="290"/><line x1="150" y1="405" x2="910" y2="405"/>
+      </g>
+      <text x="150" y="555" text-anchor="middle" font-size="24" fill="#4a5578">0°</text>
+      <text x="302" y="555" text-anchor="middle" font-size="24" fill="#4a5578">20°</text>
+      <text x="454" y="555" text-anchor="middle" font-size="24" fill="#4a5578">40°</text>
+      <text x="606" y="555" text-anchor="middle" font-size="24" fill="#4a5578">60°</text>
+      <text x="758" y="555" text-anchor="middle" font-size="24" fill="#4a5578">80°</text>
+      <text x="530" y="592" text-anchor="middle" font-size="28" fill="#1e2a4a" class="lab">pull-back angle</text>
+      <text x="135" y="528" text-anchor="end" font-size="24" fill="#4a5578">0</text>
+      <text x="135" y="298" text-anchor="end" font-size="24" fill="#4a5578">200</text>
+      <text x="135" y="68" text-anchor="end" font-size="24" fill="#4a5578">400 cm</text>
+      <text x="60" y="300" text-anchor="middle" font-size="28" fill="#1e2a4a" class="lab" transform="rotate(-90 60 300)">distance</text>
+      <!-- fitted line and dots -->
+      <line x1="230" y1="470" x2="830" y2="140" stroke="#1e2a4a" stroke-width="5"/>
+      <circle cx="302" cy="430" r="16" fill="#ffd93d" stroke="#1e2a4a" stroke-width="5"/>
+      <circle cx="454" cy="350" r="16" fill="#ffd93d" stroke="#1e2a4a" stroke-width="5"/>
+      <circle cx="606" cy="260" r="16" fill="#ffd93d" stroke="#1e2a4a" stroke-width="5"/>
+      <text x="320" y="470" font-size="24" fill="#4a5578">measured</text>
+      <text x="470" y="390" font-size="24" fill="#4a5578">measured</text>
+      <text x="622" y="300" font-size="24" fill="#4a5578">measured</text>
+      <!-- the order -->
+      <line x1="150" y1="305" x2="530" y2="305" stroke="#e04e4e" stroke-width="6" stroke-dasharray="14 10"/>
+      <line x1="530" y1="305" x2="530" y2="520" stroke="#e04e4e" stroke-width="6" stroke-dasharray="14 10" marker-end="url(#a3)"/>
+      <circle cx="530" cy="305" r="18" fill="none" stroke="#e04e4e" stroke-width="6"/>
+      <text x="160" y="290" font-size="28" fill="#e04e4e" class="lab">customer wants 190 cm</text>
+      <text x="545" y="500" font-size="28" fill="#e04e4e" class="lab">so fire at 50°</text>
+      <text x="660" y="440" font-size="24" fill="#4a5578">the line lets you read</text>
+      <text x="660" y="470" font-size="24" fill="#4a5578">angles you never fired</text>
+    </svg>
+  </figure>
+  <div class="p-ideas">
+    <div class="idea"><b>A table is a tool</b><p>Three measured shots tell you more than ten guesses. Write the angle and the distance side by side.</p></div>
+    <div class="idea"><b>Join the dots</b><p>Draw a line through your points. Now you can read off a distance you never fired, and the angle that gets it.</p></div>
+    <div class="idea"><b>Shots wobble</b><p>Two shots at the same angle will not match. Average them, and trust the line more than any one dot.</p></div>
+  </div>
+  <div class="p-bottom">
+    <div class="p-try"><b>Try it at this booth</b>Fire at three angles, two shots each. Plot them. Then take the customer's order in one shot.</div>
+    <div class="p-math"><b>Big builders' corner</b><div class="eq">y = y₁ + (x − x₁) × (y₂ − y₁) ÷ (x₂ − x₁)</div>Reading between two measured points is called interpolation. Beyond the last point it is extrapolation, and it gets risky fast.</div>
+  </div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Ascent I-Tech</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 4 BRIDGE ===== -->
+<div class="frame"><section class="poster" style="--c: var(--grass)">
+  <header class="p-head">
+    <div class="p-chip">Booth 4 · Bridge builder</div>
+    <h1>Triangles don't wobble</h1>
+    <p class="p-sub">Squeeze, stretch, and strength for its cost</p>
+  </header>
+  <figure class="p-art">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="A square frame leans into a parallelogram when pushed, a triangle keeps its shape, and a truss bridge shows the top squeezed and the bottom stretched under a load">
+      <defs>
+        <marker id="a4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+        <marker id="a4r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e04e4e"/></marker>
+        <marker id="a4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9fd6"/></marker>
+      </defs>
+      <!-- square folds -->
+      <polygon points="80,260 230,260 230,110 80,110" fill="none" stroke="#c9c2b2" stroke-width="8" stroke-linejoin="round"/>
+      <polygon points="80,260 230,260 300,110 150,110" fill="none" stroke="#1e2a4a" stroke-width="10" stroke-linejoin="round"/>
+      <line x1="40" y1="110" x2="130" y2="110" stroke="#e04e4e" stroke-width="10" stroke-linecap="round" marker-end="url(#a4r)"/>
+      <text x="190" y="305" text-anchor="middle" font-size="28" fill="#1e2a4a" class="lab">square: folds over</text>
+      <!-- triangle holds -->
+      <polygon points="400,260 560,260 480,110" fill="none" stroke="#1e2a4a" stroke-width="10" stroke-linejoin="round"/>
+      <line x1="410" y1="110" x2="462" y2="110" stroke="#e04e4e" stroke-width="10" stroke-linecap="round" marker-end="url(#a4r)"/>
+      <text x="480" y="305" text-anchor="middle" font-size="28" fill="#1e2a4a" class="lab">triangle: stays put</text>
+      <text x="480" y="340" text-anchor="middle" font-size="22" fill="#4a5578">a side would have to change length</text>
+      <!-- truss bridge -->
+      <rect x="640" y="470" width="90" height="70" fill="#ffffff" stroke="#1e2a4a" stroke-width="5"/>
+      <rect x="870" y="470" width="90" height="70" fill="#ffffff" stroke="#1e2a4a" stroke-width="5"/>
+      <polyline points="700,470 760,400 820,470 880,400 940,470" fill="none" stroke="#6bcb77" stroke-width="12" stroke-linejoin="round"/>
+      <line x1="700" y1="470" x2="940" y2="470" stroke="#6bcb77" stroke-width="12"/>
+      <line x1="760" y1="400" x2="880" y2="400" stroke="#6bcb77" stroke-width="12"/>
+      <line x1="820" y1="470" x2="820" y2="528" stroke="#1e2a4a" stroke-width="5"/>
+      <rect x="800" y="528" width="40" height="28" fill="#ffd93d" stroke="#1e2a4a" stroke-width="4"/>
+      <line x1="820" y1="300" x2="820" y2="380" stroke="#1e2a4a" stroke-width="10" stroke-linecap="round" marker-end="url(#a4)"/>
+      <text x="820" y="285" text-anchor="middle" font-size="26" fill="#1e2a4a" class="lab">load</text>
+      <!-- squeeze and stretch arrows -->
+      <line x1="745" y1="372" x2="790" y2="372" stroke="#e04e4e" stroke-width="8" stroke-linecap="round" marker-end="url(#a4r)"/>
+      <line x1="895" y1="372" x2="850" y2="372" stroke="#e04e4e" stroke-width="8" stroke-linecap="round" marker-end="url(#a4r)"/>
+      <text x="700" y="372" text-anchor="end" font-size="24" fill="#e04e4e" class="lab">top is squeezed</text>
+      <line x1="800" y1="500" x2="740" y2="500" stroke="#2a9fd6" stroke-width="8" stroke-linecap="round" marker-end="url(#a4b)"/>
+      <line x1="840" y1="500" x2="900" y2="500" stroke="#2a9fd6" stroke-width="8" stroke-linecap="round" marker-end="url(#a4b)"/>
+      <text x="820" y="590" text-anchor="middle" font-size="24" fill="#2a9fd6" class="lab">bottom is stretched</text>
+      <text x="800" y="120" text-anchor="middle" font-size="28" fill="#1e2a4a" class="lab">a bridge is a row of triangles</text>
+      <text x="800" y="155" text-anchor="middle" font-size="22" fill="#4a5578">each one stops the next from folding</text>
+    </svg>
+  </figure>
+  <div class="p-ideas">
+    <div class="idea"><b>Squeeze and stretch</b><p>A load bends the bridge. The top gets squeezed together and the bottom gets stretched apart. Sticks fail at the squeezed end first.</p></div>
+    <div class="idea"><b>Triangles lock</b><p>A triangle cannot change shape unless a side changes length. A square can lean over without any side changing. Build with triangles.</p></div>
+    <div class="idea"><b>Strong for its cost</b><p>The best bridge is not the heaviest. It is the one that holds the most for the sticks it used. Engineers call that efficiency.</p></div>
+  </div>
+  <div class="p-bottom">
+    <div class="p-try"><b>Try it at this booth</b>Cost your sketch in tokens first. Load it until it breaks and watch which stick goes. That is where the next design gets stronger.</div>
+    <div class="p-math"><b>Big builders' corner</b><div class="eq">efficiency = load held ÷ bridge mass</div>Gluing two sticks face to face makes the pair about eight times stiffer in bending, because stiffness grows with thickness cubed.</div>
+  </div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Ascent I-Tech</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 5 RAMP CAR ===== -->
+<div class="frame"><section class="poster" style="--c: var(--grape)">
+  <header class="p-head">
+    <div class="p-chip">Booth 5 · Ramp car</div>
+    <h1>Height becomes speed, friction eats it</h1>
+    <p class="p-sub">Energy on the move, and why a line predicts the stop</p>
+  </header>
+  <figure class="p-art">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="A car released from a measured height on a ramp rolls along the floor, slowed by friction, and stops at a strip; a bar shows height turning into speed and then heat">
+      <defs>
+        <marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+        <marker id="a5p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#845ec2"/></marker>
+        <marker id="a5r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e04e4e"/></marker>
+      </defs>
+      <line x1="40" y1="500" x2="960" y2="500" stroke="#1e2a4a" stroke-width="6"/>
+      <!-- ramp -->
+      <polygon points="120,500 120,230 420,500" fill="#fdf3dd" stroke="#1e2a4a" stroke-width="6" stroke-linejoin="round"/>
+      <line x1="120" y1="230" x2="420" y2="500" stroke="#845ec2" stroke-width="12" stroke-linecap="round"/>
+      <!-- height measure -->
+      <line x1="80" y1="500" x2="80" y2="250" stroke="#1e2a4a" stroke-width="4"/>
+      <line x1="66" y1="250" x2="94" y2="250" stroke="#1e2a4a" stroke-width="4"/>
+      <line x1="66" y1="500" x2="94" y2="500" stroke="#1e2a4a" stroke-width="4"/>
+      <text x="60" y="380" text-anchor="middle" font-size="26" fill="#1e2a4a" class="lab" transform="rotate(-90 60 380)">release height</text>
+      <!-- angle mark -->
+      <path d="M420 500 A70 70 0 0 0 364 450" fill="none" stroke="#1e2a4a" stroke-width="4" stroke-dasharray="6 6"/>
+      <text x="330" y="482" font-size="24" fill="#1e2a4a" class="lab">angle</text>
+      <!-- car on ramp -->
+      <g transform="translate(165,235) rotate(42)">
+        <rect x="0" y="0" width="90" height="36" rx="10" fill="#ffd93d" stroke="#1e2a4a" stroke-width="5"/>
+        <circle cx="22" cy="40" r="13" fill="#1e2a4a"/><circle cx="68" cy="40" r="13" fill="#1e2a4a"/>
+      </g>
+      <!-- car on floor -->
+      <g transform="translate(600,445)">
+        <rect x="0" y="0" width="110" height="42" rx="12" fill="#ffd93d" stroke="#1e2a4a" stroke-width="5"/>
+        <circle cx="26" cy="46" r="15" fill="#1e2a4a"/><circle cx="84" cy="46" r="15" fill="#1e2a4a"/>
+      </g>
+      <line x1="730" y1="465" x2="830" y2="465" stroke="#845ec2" stroke-width="12" stroke-linecap="round" marker-end="url(#a5p)"/>
+      <text x="770" y="440" text-anchor="middle" font-size="26" fill="#845ec2" class="lab">speed</text>
+      <line x1="610" y1="520" x2="560" y2="520" stroke="#e04e4e" stroke-width="8" stroke-linecap="round" marker-end="url(#a5r)"/>
+      <line x1="690" y1="520" x2="640" y2="520" stroke="#e04e4e" stroke-width="8" stroke-linecap="round" marker-end="url(#a5r)"/>
+      <text x="640" y="560" text-anchor="middle" font-size="26" fill="#e04e4e" class="lab">friction pulls back</text>
+      <!-- stop strip -->
+      <rect x="870" y="488" width="60" height="12" fill="#845ec2"/>
+      <text x="900" y="545" text-anchor="middle" font-size="26" fill="#1e2a4a" class="lab">stop strip</text>
+      <!-- energy bar -->
+      <rect x="470" y="60" width="150" height="70" rx="16" fill="#4cc9f0" stroke="#1e2a4a" stroke-width="4"/>
+      <text x="545" y="104" text-anchor="middle" font-size="28" fill="#1e2a4a" class="lab">height</text>
+      <line x1="625" y1="95" x2="670" y2="95" stroke="#1e2a4a" stroke-width="8" marker-end="url(#a5)"/>
+      <rect x="680" y="60" width="150" height="70" rx="16" fill="#ffd93d" stroke="#1e2a4a" stroke-width="4"/>
+      <text x="755" y="104" text-anchor="middle" font-size="28" fill="#1e2a4a" class="lab">speed</text>
+      <line x1="835" y1="95" x2="880" y2="95" stroke="#1e2a4a" stroke-width="8" marker-end="url(#a5)"/>
+      <rect x="885" y="60" width="100" height="70" rx="16" fill="#ff6b6b" stroke="#1e2a4a" stroke-width="4"/>
+      <text x="935" y="104" text-anchor="middle" font-size="28" fill="#1e2a4a" class="lab">heat</text>
+      <text x="727" y="170" text-anchor="middle" font-size="24" fill="#4a5578">energy changes form, it never disappears</text>
+    </svg>
+  </figure>
+  <div class="p-ideas">
+    <div class="idea"><b>Height is stored speed</b><p>Lift the car up the ramp and you store energy in it. Let go and the stored energy turns into speed at the bottom.</p></div>
+    <div class="idea"><b>Friction slows everything</b><p>The floor rubs on the wheels and the air rubs on the car. Speed turns into a tiny bit of heat, and the car stops.</p></div>
+    <div class="idea"><b>Twice the height, twice the roll</b><p>Double the release height and the car rolls about twice as far. That is why a straight line through your dots works.</p></div>
+  </div>
+  <div class="p-bottom">
+    <div class="p-try"><b>Try it at this booth</b>Keep the ramp angle fixed. Change only the release height. Dot the chart, draw the line, then predict the height for the order.</div>
+    <div class="p-math"><b>Big builders' corner</b><div class="eq">m g h = ½ m v²</div>Mass cancels out, so a heavier car is not faster at the bottom. Stop distance ≈ h ÷ μ, where μ is the rolling friction number of that floor.</div>
+  </div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Ascent I-Tech</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 6 HELICOPTER ===== -->
+<div class="frame"><section class="poster" style="--c: var(--sky)">
+  <header class="p-head">
+    <div class="p-chip">Booth 6 · Paper helicopter</div>
+    <h1>Air pushes back</h1>
+    <p class="p-sub">Drag, spin, and why bigger blades fall slower</p>
+  </header>
+  <figure class="p-art">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="A paper helicopter falling with drag arrows pushing up on the blades and weight pulling down; short blades fall fast, long blades fall slowly">
+      <defs>
+        <marker id="a6u" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9fd6"/></marker>
+        <marker id="a6d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+        <marker id="a6s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#845ec2"/></marker>
+      </defs>
+      <!-- big helicopter -->
+      <g transform="translate(500,250)">
+        <rect x="-22" y="0" width="44" height="200" fill="#ffffff" stroke="#1e2a4a" stroke-width="6"/>
+        <rect x="-150" y="-40" width="140" height="44" rx="8" fill="#ffffff" stroke="#1e2a4a" stroke-width="6" transform="rotate(-16)"/>
+        <rect x="10" y="-40" width="140" height="44" rx="8" fill="#ffffff" stroke="#1e2a4a" stroke-width="6" transform="rotate(16)"/>
+        <rect x="-30" y="196" width="60" height="22" rx="6" fill="#4a5578"/>
+      </g>
+      <!-- drag arrows up on blades -->
+      <g stroke="#2a9fd6" stroke-width="9" stroke-linecap="round">
+        <line x1="400" y1="330" x2="400" y2="250" marker-end="url(#a6u)"/>
+        <line x1="440" y1="330" x2="440" y2="250" marker-end="url(#a6u)"/>
+        <line x1="560" y1="330" x2="560" y2="250" marker-end="url(#a6u)"/>
+        <line x1="600" y1="330" x2="600" y2="250" marker-end="url(#a6u)"/>
+      </g>
+      <text x="615" y="320" font-size="28" fill="#2a9fd6" class="lab">air pushes up</text>
+      <text x="615" y="355" font-size="28" fill="#2a9fd6" class="lab">on the blades</text>
+      <!-- weight -->
+      <line x1="500" y1="480" x2="500" y2="560" stroke="#1e2a4a" stroke-width="12" stroke-linecap="round" marker-end="url(#a6d)"/>
+      <text x="535" y="530" font-size="28" fill="#1e2a4a" class="lab">weight pulls down</text>
+      <!-- spin -->
+      <path d="M380 180 A130 60 0 0 1 620 180" fill="none" stroke="#845ec2" stroke-width="8" stroke-dasharray="14 10" marker-end="url(#a6s)"/>
+      <text x="500" y="100" text-anchor="middle" font-size="26" fill="#845ec2" class="lab">tilted blades make it spin</text>
+      <!-- small comparisons -->
+      <g transform="translate(130,120)">
+        <rect x="-12" y="0" width="24" height="100" fill="#ffffff" stroke="#1e2a4a" stroke-width="4"/>
+        <rect x="-62" y="-20" width="55" height="22" rx="5" fill="#ffffff" stroke="#1e2a4a" stroke-width="4" transform="rotate(-16)"/>
+        <rect x="7" y="-20" width="55" height="22" rx="5" fill="#ffffff" stroke="#1e2a4a" stroke-width="4" transform="rotate(16)"/>
+        <line x1="0" y1="120" x2="0" y2="230" stroke="#1e2a4a" stroke-width="10" stroke-linecap="round" marker-end="url(#a6d)"/>
+        <text x="0" y="275" text-anchor="middle" font-size="26" fill="#1e2a4a" class="lab">short blades</text>
+        <text x="0" y="305" text-anchor="middle" font-size="24" fill="#4a5578">fall fast</text>
+      </g>
+      <g transform="translate(870,120)">
+        <rect x="-12" y="0" width="24" height="100" fill="#ffffff" stroke="#1e2a4a" stroke-width="4"/>
+        <rect x="-122" y="-20" width="115" height="22" rx="5" fill="#ffffff" stroke="#1e2a4a" stroke-width="4" transform="rotate(-16)"/>
+        <rect x="7" y="-20" width="115" height="22" rx="5" fill="#ffffff" stroke="#1e2a4a" stroke-width="4" transform="rotate(16)"/>
+        <line x1="0" y1="120" x2="0" y2="170" stroke="#1e2a4a" stroke-width="10" stroke-linecap="round" marker-end="url(#a6d)"/>
+        <text x="0" y="275" text-anchor="middle" font-size="26" fill="#1e2a4a" class="lab">long blades</text>
+        <text x="0" y="305" text-anchor="middle" font-size="24" fill="#4a5578">fall slowly</text>
+      </g>
+    </svg>
+  </figure>
+  <div class="p-ideas">
+    <div class="idea"><b>Air is stuff</b><p>Falling through air is like wading through water. The air pushes back. Bigger blades push on more air, so they get pushed back more.</p></div>
+    <div class="idea"><b>Spin is free</b><p>The two blades tilt opposite ways, so the air twists the helicopter as it falls. Spinning blades sweep more air and slow it even more.</p></div>
+    <div class="idea"><b>Heavier falls faster</b><p>Add a paper clip and it drops quicker but wobbles less. There is a best weight for a straight, slow fall. Find it.</p></div>
+  </div>
+  <div class="p-bottom">
+    <div class="p-try"><b>Try it at this booth</b>Time three drops of the same helicopter and average them. One reading can fool you; three rarely do.</div>
+    <div class="p-math"><b>Big builders' corner</b><div class="eq">drag ≈ ½ ρ v² C<sub>d</sub> A</div>Drag grows with speed squared. The helicopter speeds up until drag equals weight, then falls at a steady terminal speed.</div>
+  </div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Ascent I-Tech</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 7 FOIL BOAT ===== -->
+<div class="frame"><section class="poster" style="--c: var(--grass)">
+  <header class="p-head">
+    <div class="p-chip">Booth 7 · Foil boat</div>
+    <h1>Push water aside to float</h1>
+    <p class="p-sub">Archimedes, upthrust, and predicting with centimetres</p>
+  </header>
+  <figure class="p-art">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="A foil boat loaded with coins floats in a tub; the water it pushes aside is shaded and the upward push equals the weight">
+      <defs>
+        <marker id="a7u" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9fd6"/></marker>
+        <marker id="a7d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+        <pattern id="hatch7" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="14" stroke="#2a9fd6" stroke-width="5"/></pattern>
+      </defs>
+      <!-- tub -->
+      <rect x="120" y="140" width="760" height="400" rx="20" fill="#ffffff" stroke="#1e2a4a" stroke-width="6"/>
+      <rect x="126" y="300" width="748" height="234" rx="14" fill="#4cc9f0" opacity="0.45"/>
+      <line x1="126" y1="300" x2="874" y2="300" stroke="#2a9fd6" stroke-width="5"/>
+      <!-- displaced water under the boat -->
+      <polygon points="330,300 670,300 640,390 360,390" fill="url(#hatch7)"/>
+      <!-- boat -->
+      <polygon points="300,240 700,240 640,390 360,390" fill="#f1f1f1" stroke="#1e2a4a" stroke-width="7" stroke-linejoin="round"/>
+      <g fill="#ffd93d" stroke="#1e2a4a" stroke-width="4">
+        <ellipse cx="420" cy="360" rx="34" ry="12"/><ellipse cx="500" cy="360" rx="34" ry="12"/><ellipse cx="580" cy="360" rx="34" ry="12"/>
+        <ellipse cx="460" cy="340" rx="34" ry="12"/><ellipse cx="540" cy="340" rx="34" ry="12"/><ellipse cx="500" cy="320" rx="34" ry="12"/>
+      </g>
+      <text x="500" y="285" text-anchor="middle" font-size="28" fill="#1e2a4a" class="lab">coins</text>
+      <!-- wall height measure -->
+      <line x1="712" y1="240" x2="712" y2="390" stroke="#1e2a4a" stroke-width="4"/>
+      <line x1="698" y1="240" x2="726" y2="240" stroke="#1e2a4a" stroke-width="4"/>
+      <line x1="698" y1="390" x2="726" y2="390" stroke="#1e2a4a" stroke-width="4"/>
+      <text x="728" y="322" font-size="26" fill="#1e2a4a" class="lab">wall height</text>
+      <!-- arrows -->
+      <line x1="500" y1="470" x2="500" y2="410" stroke="#2a9fd6" stroke-width="14" stroke-linecap="round" marker-end="url(#a7u)"/>
+      <text x="500" y="505" text-anchor="middle" font-size="28" fill="#2a9fd6" class="lab">water pushes UP</text>
+      <text x="500" y="535" text-anchor="middle" font-size="24" fill="#2a9fd6" font-weight="700">as much as the pushed-aside water weighs</text>
+      <line x1="500" y1="100" x2="500" y2="190" stroke="#1e2a4a" stroke-width="14" stroke-linecap="round" marker-end="url(#a7d)"/>
+      <text x="500" y="80" text-anchor="middle" font-size="28" fill="#1e2a4a" class="lab">boat and coins push DOWN</text>
+      <text x="245" y="440" text-anchor="middle" font-size="24" fill="#2a9fd6" font-weight="700">pushed-aside</text>
+      <text x="245" y="470" text-anchor="middle" font-size="24" fill="#2a9fd6" font-weight="700">water</text>
+      <line x1="300" y1="420" x2="345" y2="370" stroke="#2a9fd6" stroke-width="4"/>
+    </svg>
+  </figure>
+  <div class="p-ideas">
+    <div class="idea"><b>Sink a little to float</b><p>A boat settles into the water until the water it pushes aside weighs as much as the boat and everything in it.</p></div>
+    <div class="idea"><b>Walls buy room</b><p>Taller walls and a wider bottom push more water aside before the water comes over the edge. Flat foil pushes almost none.</p></div>
+    <div class="idea"><b>Predict with centimetres</b><p>One cubic centimetre of water weighs one gram. Base area times wall height is the grams you can carry, if nothing tips.</p></div>
+  </div>
+  <div class="p-bottom">
+    <div class="p-try"><b>Try it at this booth</b>Measure your base and walls. Write a prediction before the first coin. Then count, and see how close you were.</div>
+    <div class="p-math"><b>Big builders' corner</b><div class="eq">upthrust = ρ × g × V</div>With water at 1 g per cm³, a 10 × 8 cm base with 2 cm walls holds about 160 g before it ships water. Divide by one coin's mass for your prediction.</div>
+  </div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Ascent I-Tech</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 8 FAIR TEST ===== -->
+<div class="frame"><section class="poster" style="--c: var(--sun)">
+  <header class="p-head">
+    <div class="p-chip">Every booth</div>
+    <h1>Change one thing at a time</h1>
+    <p class="p-sub">How engineers find out what really works</p>
+  </header>
+  <figure class="p-art">
+    <svg viewBox="0 0 1000 600" role="img" aria-label="A loop of five steps: predict, set, measure, record, change one thing, with arrows around the ring">
+      <defs>
+        <marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+      </defs>
+      <circle cx="500" cy="300" r="205" fill="none" stroke="#1e2a4a" stroke-width="6" stroke-dasharray="20 14"/>
+      <!-- ring arrows -->
+      <path d="M560 100 A205 205 0 0 1 690 185" fill="none" stroke="#1e2a4a" stroke-width="8" marker-end="url(#a8)"/>
+      <path d="M702 370 A205 205 0 0 1 610 480" fill="none" stroke="#1e2a4a" stroke-width="8" marker-end="url(#a8)"/>
+      <path d="M390 480 A205 205 0 0 1 300 370" fill="none" stroke="#1e2a4a" stroke-width="8" marker-end="url(#a8)"/>
+      <path d="M312 185 A205 205 0 0 1 440 100" fill="none" stroke="#1e2a4a" stroke-width="8" marker-end="url(#a8)"/>
+      <!-- step boxes -->
+      <g>
+        <rect x="400" y="48" width="200" height="74" rx="22" fill="#ffd93d" stroke="#1e2a4a" stroke-width="5"/>
+        <text x="500" y="95" text-anchor="middle" font-size="34" fill="#1e2a4a" class="lab">1. Predict</text>
+        <rect x="660" y="220" width="220" height="74" rx="22" fill="#4cc9f0" stroke="#1e2a4a" stroke-width="5"/>
+        <text x="770" y="267" text-anchor="middle" font-size="34" fill="#1e2a4a" class="lab">2. Set</text>
+        <rect x="610" y="460" width="240" height="74" rx="22" fill="#6bcb77" stroke="#1e2a4a" stroke-width="5"/>
+        <text x="730" y="507" text-anchor="middle" font-size="34" fill="#1e2a4a" class="lab">3. Measure</text>
+        <rect x="150" y="460" width="240" height="74" rx="22" fill="#ff6b6b" stroke="#1e2a4a" stroke-width="5"/>
+        <text x="270" y="507" text-anchor="middle" font-size="34" fill="#1e2a4a" class="lab">4. Record</text>
+        <rect x="50" y="220" width="320" height="74" rx="22" fill="#845ec2" stroke="#1e2a4a" stroke-width="5"/>
+        <text x="210" y="267" text-anchor="middle" font-size="28" fill="#ffffff" class="lab">5. Change ONE thing</text>
+      </g>
+      <text x="500" y="285" text-anchor="middle" font-size="40" fill="#1e2a4a" class="lab">one knob,</text>
+      <text x="500" y="335" text-anchor="middle" font-size="40" fill="#1e2a4a" class="lab">one try,</text>
+      <text x="500" y="385" text-anchor="middle" font-size="40" fill="#1e2a4a" class="lab">one line on the card</text>
+      <text x="500" y="580" text-anchor="middle" font-size="24" fill="#4a5578">then go round again</text>
+    </svg>
+  </figure>
+  <div class="p-ideas">
+    <div class="idea"><b>One knob at a time</b><p>Change two things at once and you can never tell which one did it. Change one, and the result has a reason.</p></div>
+    <div class="idea"><b>Write it down</b><p>A result nobody wrote down is a result everybody argues about. The card is your memory, and your proof.</p></div>
+    <div class="idea"><b>Three beats one</b><p>The world is wobbly. Repeat a try and average it. If two tries differ a lot, that spread is a measurement too.</p></div>
+  </div>
+  <div class="p-bottom">
+    <div class="p-try"><b>Try it at every booth</b>Say your prediction out loud before each try. Being wrong out loud is how the next try gets better.</div>
+    <div class="p-math"><b>Big builders' corner</b><div class="eq">average = sum of readings ÷ number of readings</div>A fair test keeps every variable the same except one. That one is the independent variable; what you measure is the dependent one.</div>
+  </div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Ascent I-Tech</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+</div>
+
+<script>
+  (function () {
+    var posters = document.querySelectorAll('.poster');
+    var W = 1122.5, H = 1585.6; /* 297 mm × 419.5 mm at 96 dpi */
+    function fit() {
+      posters.forEach(function (p) {
+        var frame = p.parentNode;
+        var s = Math.min(1, frame.clientWidth / W);
+        p.style.transform = 'scale(' + s + ')';
+        frame.style.height = (H * s) + 'px';
+      });
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    var mql = window.matchMedia('print');
+    if (mql && mql.addEventListener) mql.addEventListener('change', function (e) { if (!e.matches) fit(); });
+  })();
+</script>
