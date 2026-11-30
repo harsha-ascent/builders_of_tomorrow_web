@@ -1,9 +1,14 @@
 <title>Little Preneurs Challenge Tickets</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Roboto+Slab:wght@800&display=swap">
 <style>
   /* Layout: A4 sheets of four A6 challenge tickets, cut on the dashed lines. */
+  .t-top { display: flex; justify-content: space-between; align-items: center; }
+  .lp-logo { height: 10mm; width: auto; display: block; }
+  .lp-word { display: inline-flex; align-items: baseline; gap: 1px; font-family: 'Roboto Slab', 'Rockwell', Georgia, serif; font-weight: 800; font-size: 13pt; line-height: 1; white-space: nowrap; }
+  .lp-word b { color: #222222; } .lp-word i { color: #ff4b4b; font-style: normal; }
+  .lp-word svg { width: 11pt; height: 11pt; margin-left: 1pt; align-self: flex-start; }
   :root {
     --bg: #fff8ec; --fg: #1e2a4a; --muted: #4a5578; --paper: #ffffff;
     --ink: #1e2a4a; --ink-soft: #4a5578; --tint: #fdf3dd;
@@ -73,9 +78,8 @@
 <div class="frame"><div class="sheet" id="tickets">
   <!-- four identical tickets; the JS clones the first three times -->
   <div class="ticket" style="--c: var(--rocket)">
-    <div class="t-num">No. ______</div>
-    <div class="t-brand">Builders of Tomorrow</div>
-    <div class="t-band"><b>CHALLENGE TICKET</b><span>Little Preneurs<br>Sunday 20 December</span></div>
+    <div class="t-top"><div class="t-brand">Builders of Tomorrow</div><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></div>
+    <div class="t-band"><b>CHALLENGE TICKET</b><span>Sunday<br>20 December<br>No. ______</span></div>
     <div class="t-fields">
       <div><span>Name</span><br>&nbsp;</div>
       <div><span>Age</span><br>&nbsp;</div>
@@ -147,5 +151,15 @@
     }
     fit();
     window.addEventListener('resize', fit);
+    var star = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L25 15 L37 16 L28 24 L31 36 L20 29 L9 36 L12 24 L3 16 L15 15 Z" fill="none" stroke="#ffb703" stroke-width="3" stroke-linejoin="round"/></svg>';
+    function swap(img) {
+      var s = document.createElement('span'); s.className = 'lp-word'; s.setAttribute('aria-label', 'Little Preneurs');
+      s.innerHTML = '<b>Little</b><i>Preneurs</i>' + star;
+      img.replaceWith(s);
+    }
+    document.querySelectorAll('img.lp-logo').forEach(function (img) {
+      img.addEventListener('error', function () { swap(img); });
+      if (img.complete && img.naturalWidth === 0) swap(img);
+    });
   })();
 </script>

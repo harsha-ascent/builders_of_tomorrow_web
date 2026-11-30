@@ -1,9 +1,18 @@
 <title>Little Preneurs Booth Posters</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Roboto+Slab:wght@800&display=swap">
 <style>
-  /* Layout: eleven A3 portrait sheets for two booths, scaled to fit on screen, printed at true size. */
+  /* Layout: thirteen A3 portrait sheets for two booths, scaled to fit on screen, printed at true size. */
+  .lp-logo { height: 64px; width: auto; display: block; }
+  .lp-word { display: inline-flex; align-items: baseline; gap: 2px; font-family: 'Roboto Slab', 'Rockwell', Georgia, serif; font-weight: 800; font-size: 44px; line-height: 1; white-space: nowrap; }
+  .lp-word b { color: #222222; font-weight: 800; }
+  .lp-word i { color: #ff4b4b; font-style: normal; font-weight: 800; }
+  .lp-word svg { width: 40px; height: 40px; margin-left: 4px; align-self: flex-start; }
+  .lp-tile { display: inline-flex; align-items: center; background: #fff8ec; border-radius: 16px; padding: 10px 18px; }
+  .p-foot .lp-logo { height: 54px; }
+  .p-foot .lp-word { font-size: 36px; }
+  .p-foot .lp-word svg { width: 32px; height: 32px; }
   :root {
     --bg: #fff8ec; --fg: #1e2a4a; --muted: #4a5578; --paper: #ffffff;
     --ink: #1e2a4a; --ink-soft: #4a5578; --cream: #fff8ec; --tint: #fdf3dd;
@@ -98,6 +107,12 @@
   .promo .tag { font-size: 36px; line-height: 1.3; font-weight: 600; margin: 0; }
   .promo .badge { position: absolute; width: 300px; height: 300px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1.05; padding: 24px; transform: rotate(-10deg); }
   .promo .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-family: var(--display); font-size: 28px; }
+  .promo .top { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+  .promo .spot { position: absolute; display: block; }
+  .promo .duo { display: flex; align-items: center; justify-content: center; gap: 40px; margin-top: 24px; }
+  .promo .duo svg { width: 430px; height: 430px; flex: 0 0 auto; }
+  .promo .duo img { width: 420px; height: auto; flex: 0 0 auto; }
+  .promo .scene { display: block; width: 730px; height: auto; margin: 22px auto 0; border-radius: 34px; border: 8px solid #1e2a4a; }
   .promo .foot .when { font-size: 40px; line-height: 1.1; max-width: 640px; }
   .promo .foot .when small { display: block; font-size: 26px; font-weight: 500; }
   .promo .arrow { font-family: var(--display); font-weight: 700; font-size: 60px; white-space: nowrap; }
@@ -119,7 +134,7 @@
 
 <div class="intro">
   <h1>Little Preneurs Booth Posters</h1>
-  <p>Eleven A3 sheets for Sunday 20 December: physics and measuring posters for the Water Rocket and Paper Helicopter booths, the two-stamp challenge rules, two leaderboard boards, and four posters to pull kids in. Print at 100% on A3; laminate the two boards so they take whiteboard marker.</p>
+  <p>Thirteen A3 sheets for Sunday 20 December: physics and measuring posters for the Water Rocket and Paper Helicopter booths, the two-stamp challenge rules, two leaderboard boards, and six posters to pull kids in. Print at 100% on A3; laminate the two boards so they take whiteboard marker. Drop the official logo at assets/littlepreneurs-logo.png and every sheet picks it up.</p>
 </div>
 
 <div class="stack">
@@ -173,7 +188,7 @@
     <div class="idea"><b>A third full is best</b><p>Too little water, nothing to throw. Too much, no room for air. Test it.</p></div>
     <div class="idea"><b>Drag steals the rest</b><p>The air it flies through slows it. Fins keep it straight so less is lost.</p></div>
   </div>
-  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>builders.ascent-i-tech.in</span></footer>
+  <footer class="p-foot"><span>Builders of Tomorrow · Sunday 20 December · builders.ascent-i-tech.in</span><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></footer>
 </section></div>
 
 <!-- ===== 2 PHYSICS · HELICOPTER ===== -->
@@ -229,7 +244,7 @@
     <div class="idea"><b>Spin is drag's helper</b><p>A spinning rotor sweeps a whole disc of air, far more than two still strips.</p></div>
     <div class="idea"><b>A clip buys straightness</b><p>Weight makes it fall faster but stops the wobble. Find the least you need.</p></div>
   </div>
-  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>builders.ascent-i-tech.in</span></footer>
+  <footer class="p-foot"><span>Builders of Tomorrow · Sunday 20 December · builders.ascent-i-tech.in</span><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></footer>
 </section></div>
 
 <!-- ===== 3 ENGINEERING · WATER ROCKET ===== -->
@@ -266,7 +281,7 @@
     <div class="step"><b>5 Change one</b><span>One knob moves. Say why on the card.</span></div>
   </div>
   <div class="warn"><b>Mistakes that cost points</b>Reading the tape from where the rocket rolled to. Reading the cylinder from above. Reading the gauge while still pumping. Changing water and pressure in the same launch, so you cannot tell which one did it.</div>
-  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>builders.ascent-i-tech.in</span></footer>
+  <footer class="p-foot"><span>Builders of Tomorrow · Sunday 20 December · builders.ascent-i-tech.in</span><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></footer>
 </section></div>
 
 <!-- ===== 4 ENGINEERING · HELICOPTER ===== -->
@@ -303,7 +318,7 @@
     <div class="step"><b>5 Change one</b><span>Longer blades or fewer clips, never both at once.</span></div>
   </div>
   <div class="warn"><b>Mistakes that cost time</b>Throwing it instead of letting go. Starting the watch late, so the first and the third drop have different timers. Changing blade length and clips in the same build. A helicopter that wobbles into the wall: it still counts, so fix the wobble with one clip.</div>
-  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>builders.ascent-i-tech.in</span></footer>
+  <footer class="p-foot"><span>Builders of Tomorrow · Sunday 20 December · builders.ascent-i-tech.in</span><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></footer>
 </section></div>
 
 <!-- ===== 5 CHALLENGE RULES ===== -->
@@ -326,7 +341,7 @@
     <div class="rule"><b>Fair for every age</b>Ages 4 to 7 get a helper for the pump and the scissors, and a fixed 45° angle. Everybody else sets all the knobs. One ticket per builder, teams of two share one.</div>
   </div>
   <div class="target"><b>Today's rocket target:</b> <span class="blank">&nbsp;</span> m from the launch line &nbsp;·&nbsp; <b>Boards close:</b> <span class="blank">&nbsp;</span></div>
-  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>builders.ascent-i-tech.in</span></footer>
+  <footer class="p-foot"><span>Builders of Tomorrow · Sunday 20 December · builders.ascent-i-tech.in</span><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></footer>
 </section></div>
 
 <!-- ===== 6 LEADERBOARD · ROCKET ===== -->
@@ -352,7 +367,7 @@
       <tr><td class="r"><span>10</span></td><td></td><td></td><td></td><td></td></tr>
     </tbody>
   </table>
-  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>laminate me, write with a whiteboard marker</span></footer>
+  <footer class="p-foot"><span>Builders of Tomorrow · laminate me, write with a whiteboard marker</span><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></footer>
 </section></div>
 
 <!-- ===== 7 LEADERBOARD · HELICOPTER ===== -->
@@ -378,27 +393,17 @@
       <tr><td class="r"><span>10</span></td><td></td><td></td><td></td><td></td></tr>
     </tbody>
   </table>
-  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>laminate me, write with a whiteboard marker</span></footer>
+  <footer class="p-foot"><span>Builders of Tomorrow · laminate me, write with a whiteboard marker</span><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></footer>
 </section></div>
 
 <!-- ===== 8 PROMO A · BLAST OFF ===== -->
 <div class="frame"><section class="poster promo" style="--c: var(--rocket); background: #fff8ec">
   <div class="hero">
-    <div class="kicker" style="color:#e04e4e">Builders of Tomorrow · Little Preneurs</div>
+    <div class="top"><div class="kicker" style="color:#e04e4e">Builders of Tomorrow at</div><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs" style="height: 78px"></div>
     <h1 class="big" style="color:#1e2a4a; margin-top: 18px">Launch<br>a real<br>rocket.</h1>
-    <p class="tag" style="color:#4a5578; margin-top: 26px; max-width: 620px">Water, air and you. Pick the pressure, set the angle, land it on the target. Three launches each.</p>
-    <svg viewBox="0 0 400 520" style="position:absolute; right: 40px; top: 300px; width: 440px; height: 572px" role="img" aria-label="A bottle rocket taking off on a jet of water">
-      <polygon points="150,120 250,120 200,20" fill="#ff6b6b" stroke="#1e2a4a" stroke-width="8" stroke-linejoin="round"/>
-      <rect x="150" y="120" width="100" height="240" rx="18" fill="#ffffff" stroke="#1e2a4a" stroke-width="8"/>
-      <rect x="157" y="270" width="86" height="82" rx="12" fill="#4cc9f0"/>
-      <circle cx="200" cy="200" r="26" fill="#ffd93d" stroke="#1e2a4a" stroke-width="6"/>
-      <polygon points="150,290 90,390 150,360" fill="#ffd93d" stroke="#1e2a4a" stroke-width="8" stroke-linejoin="round"/>
-      <polygon points="250,290 310,390 250,360" fill="#ffd93d" stroke="#1e2a4a" stroke-width="8" stroke-linejoin="round"/>
-      <rect x="186" y="360" width="28" height="30" fill="#ffffff" stroke="#1e2a4a" stroke-width="8"/>
-      <path d="M170 400 Q200 520 230 400 Q215 470 200 440 Q185 470 170 400 Z" fill="#4cc9f0" opacity="0.8"/>
-      <path d="M182 395 Q200 470 218 395" fill="#2a9fd6"/>
-    </svg>
-    <div class="badge" style="background:#ffd93d; color:#1e2a4a; left: 60px; top: 960px">FREE<br>ages 4 to 16</div>
+    <p class="tag" style="color:#4a5578; margin-top: 26px; max-width: 560px">Water, air and you. Pick the pressure, set the angle, land it on the target. Three launches each.</p>
+    <img class="spot" src="assets/spot-rocket.svg" alt="" style="right: 40px; top: 330px; width: 520px">
+    <div class="badge" style="background:#ffd93d; color:#1e2a4a; left: 60px; top: 1000px">FREE<br>ages 4 to 16</div>
     <div class="foot" style="color:#1e2a4a">
       <div class="when">Sunday 20 December<small>Water Rocket booth · bring a towel</small></div>
       <div class="arrow">Booth 1 →</div>
@@ -409,9 +414,10 @@
 <!-- ===== 9 PROMO B · BEAT THE CLOCK ===== -->
 <div class="frame"><section class="poster promo" style="--c: var(--sky); background: #4cc9f0">
   <div class="hero">
-    <div class="kicker" style="color:#1e2a4a">Paper helicopter challenge</div>
+    <div class="top"><div class="kicker" style="color:#1e2a4a">Paper helicopter challenge</div><span class="lp-tile"><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></span></div>
     <h1 class="mid" style="color:#1e2a4a; margin-top: 18px">Can yours<br>beat</h1>
-    <svg viewBox="0 0 600 600" style="width: 560px; height: 560px; margin: 10px auto 0" role="img" aria-label="A stopwatch reading 2.47 seconds">
+    <div class="duo">
+    <svg viewBox="0 0 600 600" role="img" aria-label="A stopwatch reading 2.47 seconds">
       <rect x="270" y="20" width="60" height="40" rx="8" fill="#1e2a4a"/>
       <rect x="285" y="50" width="30" height="30" fill="#1e2a4a"/>
       <circle cx="300" cy="330" r="250" fill="#ffffff" stroke="#1e2a4a" stroke-width="18"/>
@@ -425,6 +431,8 @@
       <line x1="300" y1="345" x2="300" y2="515" stroke="#e04e4e" stroke-width="12" stroke-linecap="round" transform="rotate(-28 300 345)"/>
       <circle cx="300" cy="345" r="16" fill="#e04e4e"/>
     </svg>
+    <img src="assets/spot-helicopter.svg" alt="">
+    </div>
     <p class="tag" style="color:#1e2a4a; text-align:center; margin-top: 10px">Cut, fold, clip, drop. Longest average of three drops tops the board.</p>
     <div class="foot" style="color:#1e2a4a">
       <div class="when">Sunday 20 December<small>Paper Helicopter booth · 5 minutes to build</small></div>
@@ -436,7 +444,7 @@
 <!-- ===== 10 PROMO C · TWO STAMPS ===== -->
 <div class="frame"><section class="poster promo" style="--c: var(--sun); background: #ffd93d">
   <div class="hero">
-    <div class="kicker" style="color:#1e2a4a">The Builders of Tomorrow challenge</div>
+    <div class="top"><div class="kicker" style="color:#1e2a4a">The Builders of Tomorrow challenge</div><span class="lp-tile"><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></span></div>
     <h1 class="mid" style="color:#1e2a4a; margin-top: 18px">Get both<br>stamps.<br>Win a prize.</h1>
     <svg viewBox="0 0 700 420" style="width: 760px; height: 456px; margin: 30px auto 0" role="img" aria-label="A challenge ticket with two stamp circles, one stamped">
       <rect x="20" y="20" width="660" height="380" rx="28" fill="#ffffff" stroke="#1e2a4a" stroke-width="8"/>
@@ -466,7 +474,7 @@
 <!-- ===== 11 PROMO D · ENGINEERS WANTED ===== -->
 <div class="frame"><section class="poster promo" style="--c: var(--amber); background: #141b2e">
   <div class="hero">
-    <div class="kicker" style="color:#ffb703">Mission control · Little Preneurs</div>
+    <div class="top"><div class="kicker" style="color:#ffb703">Mission control</div><span class="lp-tile"><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></span></div>
     <h1 class="big" style="color:#f3efe6; margin-top: 18px">Engineers<br>wanted.</h1>
     <p class="tag" style="color:#b9c0d4; margin-top: 22px; max-width: 700px">No experience needed. Bring curiosity, leave with a stamped ticket and your name on a board.</p>
     <ul class="check" style="color:#f3efe6; margin-top: 48px">
@@ -492,6 +500,32 @@
   </div>
 </section></div>
 
+<!-- ===== 12 PROMO E · ROCKET SCENE ===== -->
+<div class="frame"><section class="poster promo" style="--c: var(--rocket); background: #fff8ec">
+  <div class="hero">
+    <div class="top"><div class="kicker" style="color:#e04e4e">Booth 1 · Water rocket</div><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs" style="height: 78px"></div>
+    <img class="scene" src="assets/scene-rocket.png" alt="Kids cheering as a water rocket launches">
+    <h1 class="mid" style="color:#1e2a4a; margin-top: 26px; font-size: 92px">Three launches.<br>One target.</h1>
+    <div class="foot" style="color:#1e2a4a">
+      <div class="when">Sunday 20 December<small>Pump it, aim it, land it. Free, ages 4 to 16.</small></div>
+      <div class="arrow">Booth 1 →</div>
+    </div>
+  </div>
+</section></div>
+
+<!-- ===== 13 PROMO F · HELICOPTER SCENE ===== -->
+<div class="frame"><section class="poster promo" style="--c: var(--sky); background: #4cc9f0">
+  <div class="hero">
+    <div class="top"><div class="kicker" style="color:#1e2a4a">Booth 2 · Paper helicopter</div><span class="lp-tile"><img class="lp-logo" src="assets/littlepreneurs-logo.png" alt="Little Preneurs"></span></div>
+    <img class="scene" src="assets/scene-helicopter.png" alt="A girl on a step stool drops a paper helicopter while a boy times it">
+    <h1 class="mid" style="color:#1e2a4a; margin-top: 26px; font-size: 92px">Build it. Drop it.<br>Beat the clock.</h1>
+    <div class="foot" style="color:#1e2a4a">
+      <div class="when">Sunday 20 December<small>Five minutes to build, three drops to time.</small></div>
+      <div class="arrow">Booth 2 →</div>
+    </div>
+  </div>
+</section></div>
+
 </div>
 
 <script>
@@ -508,5 +542,16 @@
     }
     fit();
     window.addEventListener('resize', fit);
+    /* Until the official logo file is in assets/, show a styled wordmark in its place. */
+    var star = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 L25 15 L37 16 L28 24 L31 36 L20 29 L9 36 L12 24 L3 16 L15 15 Z" fill="none" stroke="#ffb703" stroke-width="3" stroke-linejoin="round"/></svg>';
+    function swap(img) {
+      var s = document.createElement('span'); s.className = 'lp-word'; s.setAttribute('aria-label', 'Little Preneurs');
+      s.innerHTML = '<b>Little</b><i>Preneurs</i>' + star;
+      img.replaceWith(s);
+    }
+    document.querySelectorAll('img.lp-logo').forEach(function (img) {
+      img.addEventListener('error', function () { swap(img); });
+      if (img.complete && img.naturalWidth === 0) swap(img);
+    });
   })();
 </script>

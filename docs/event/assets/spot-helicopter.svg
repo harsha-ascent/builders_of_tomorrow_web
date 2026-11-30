@@ -1,0 +1,45 @@
+<svg width="1200" height="1400" viewBox="0 0 1200 1400" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Generated illustration">
+<g id="upper-spin-arc">
+<path id="Vector" d="M218 504C170 402 307 250 535 228C662 215 765 238 843 282" stroke-width="18" stroke-linecap="round" stroke="#4CC9F0"/>
+<path id="Vector_2" d="M820 238L852 287L795 293" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke="#4CC9F0"/>
+</g>
+<g id="paper-stem">
+<path id="Vector_3" d="M585 554L668 602L608 1042L503 1025L549 686L585 554Z" fill="white" stroke-width="10" stroke-linejoin="round" stroke="#1E2A4A"/>
+<path id="Vector_4" d="M626 624L668 602L608 1042L579 1037L626 624Z" fill="white" stroke-width="8" stroke-linejoin="round" stroke="#1E2A4A"/>
+<path id="Vector_5" d="M530 965L582 974" stroke-width="7" stroke-linecap="round" stroke="#1E2A4A"/>
+</g>
+<g id="left-paper-blade">
+<path id="Vector_6" d="M549 686L251 425L357 313L626 568V624L549 686Z" fill="white" stroke-width="10" stroke-linejoin="round" stroke="#1E2A4A"/>
+<path id="Vector_7" d="M549 686L626 568" stroke-width="7" stroke-linecap="round" stroke="#1E2A4A"/>
+<path id="Vector_8" d="M292 421L354 356" stroke-width="6" stroke-linecap="round" stroke="#1E2A4A"/>
+</g>
+<g id="right-paper-blade">
+<path id="Vector_9" d="M626 568L915 411L1005 523L644 707L549 686L626 568Z" fill="white" stroke-width="10" stroke-linejoin="round" stroke="#1E2A4A"/>
+<path id="Vector_10" d="M626 568L644 707" stroke-width="7" stroke-linecap="round" stroke="#1E2A4A"/>
+<path id="Vector_11" d="M915 451L965 515" stroke-width="6" stroke-linecap="round" stroke="#1E2A4A"/>
+</g>
+<g id="lower-spin-arc">
+<path id="Vector_12" d="M1018 618C1046 731 854 815 654 812C533 810 422 779 347 731" stroke-width="18" stroke-linecap="round" stroke="#4CC9F0"/>
+<path id="Vector_13" d="M365 781L338 727L399 726" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" stroke="#4CC9F0"/>
+</g>
+<g id="silver-paper-clip">
+<path id="Vector_14" d="M579 1002L561 1132C556 1169 502 1162 507 1125L532 950C538 908 604 916 598 958L575 1119C572 1136 550 1133 552 1116L568 999" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" stroke="#1E2A4A"/>
+<path id="Vector_15" d="M579 1002L561 1132C556 1169 502 1162 507 1125L532 950C538 908 604 916 598 958L575 1119C572 1136 550 1133 552 1116L568 999" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke="#B9C5D3"/>
+</g>
+<g id="left-air-swirl">
+<path id="Vector_16" d="M265 914C193 898 181 961 223 971C250 978 268 949 250 935" stroke-width="10" stroke-linecap="round" stroke="#4CC9F0"/>
+<path id="Vector_17" d="M204 1006C241 1019 279 1001 294 981" stroke-width="10" stroke-linecap="round" stroke="#4CC9F0"/>
+</g>
+<g id="right-air-swirl">
+<path id="Vector_18" d="M792 1017C866 1036 906 998 888 973C871 950 838 969 849 989" stroke-width="10" stroke-linecap="round" stroke="#4CC9F0"/>
+<path id="Vector_19" d="M779 1054C808 1061 838 1060 858 1051" stroke-width="10" stroke-linecap="round" stroke="#4CC9F0"/>
+</g>
+<g id="sunflower-accents">
+<path id="Vector_20" d="M979 269L989 297L1018 308L989 318L979 347L968 318L940 308L968 297L979 269Z" fill="#FFD93D" stroke-width="6" stroke-linejoin="round" stroke="#1E2A4A"/>
+<path id="Vector_21" d="M320 1110L337 1088" stroke-width="12" stroke-linecap="round" stroke="#FFD93D"/>
+<path id="Vector_22" d="M355 1131L381 1122" stroke-width="12" stroke-linecap="round" stroke="#FFD93D"/>
+<path id="Vector_23" d="M750 1175C756.627 1175 762 1169.63 762 1163C762 1156.37 756.627 1151 750 1151C743.373 1151 738 1156.37 738 1163C738 1169.63 743.373 1175 750 1175Z" fill="#FFD93D" stroke-width="5" stroke="#1E2A4A"/>
+</g>
+</g>
+</svg>
