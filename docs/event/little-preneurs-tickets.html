@@ -1,0 +1,151 @@
+<title>Little Preneurs Challenge Tickets</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<style>
+  /* Layout: A4 sheets of four A6 challenge tickets, cut on the dashed lines. */
+  :root {
+    --bg: #fff8ec; --fg: #1e2a4a; --muted: #4a5578; --paper: #ffffff;
+    --ink: #1e2a4a; --ink-soft: #4a5578; --tint: #fdf3dd;
+    --rocket: #ff6b6b; --sun: #ffd93d; --sky: #4cc9f0; --grass: #6bcb77;
+    --display: 'Fredoka', ui-rounded, 'Nunito', system-ui, sans-serif;
+    --body: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #131a2c; --fg: #f3efe6; --muted: #b9c0d4; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #131a2c; --fg: #f3efe6; --muted: #b9c0d4; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: var(--body); margin: 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px; }
+  .intro { max-width: 794px; margin: 0 auto 20px; }
+  .intro h1 { font-family: var(--display); font-size: 2rem; margin: 0 0 6px; }
+  .intro p { color: var(--muted); margin: 0; max-width: 70ch; }
+  .stack { display: grid; gap: 28px; max-width: 794px; margin: 0 auto; }
+  .frame { width: 100%; overflow: hidden; }
+  .sheet { width: 210mm; height: 296.5mm; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; transform-origin: top left; box-shadow: 0 10px 0 rgba(30, 42, 74, .15); overflow: hidden; }
+  .ticket { border: 1.5px dashed #9aa3bd; padding: 8mm 8mm 7mm; display: flex; flex-direction: column; gap: 4mm; position: relative; background: #ffffff; }
+  .t-band { background: var(--sun); color: #1e2a4a; border-radius: 4mm; padding: 3mm 4mm; display: flex; justify-content: space-between; align-items: center; }
+  .t-band b { font-family: var(--display); font-size: 17pt; letter-spacing: .02em; }
+  .t-band span { font-family: var(--display); font-size: 9.5pt; text-align: right; line-height: 1.15; }
+  .t-brand { font-family: var(--display); font-size: 9pt; color: var(--ink-soft); letter-spacing: .08em; text-transform: uppercase; }
+  .t-fields { display: grid; grid-template-columns: 1fr 48px 60px; gap: 3mm; font-size: 9.5pt; }
+  .t-fields div { border-bottom: 1.2pt solid var(--ink); padding-bottom: 1mm; white-space: nowrap; }
+  .t-fields span { color: var(--ink-soft); font-size: 8pt; }
+  .t-stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 1mm; }
+  .stamp { text-align: center; }
+  .stamp .ring { width: 34mm; height: 34mm; margin: 0 auto; border-radius: 50%; border: 2pt dashed var(--c); display: grid; place-items: center; font-family: var(--display); color: var(--ink-soft); font-size: 8.5pt; line-height: 1.1; padding: 4mm; }
+  .stamp .ring b { display: block; color: var(--ink); font-size: 10.5pt; margin-bottom: 1mm; }
+  .stamp .line { font-size: 8pt; color: var(--ink-soft); margin-top: 2mm; }
+  .stamp .line i { font-style: normal; display: inline-block; min-width: 12mm; border-bottom: 1pt solid var(--ink); }
+  .t-foot { margin-top: auto; background: var(--ink); color: #fff8ec; border-radius: 3mm; padding: 2.5mm 4mm; font-size: 9pt; line-height: 1.3; }
+  .t-foot b { font-family: var(--display); }
+  .t-num { position: absolute; top: 4mm; right: 4mm; font-family: var(--display); font-size: 8pt; color: var(--ink-soft); }
+  .t-url { font-size: 7.5pt; color: var(--ink-soft); text-align: right; }
+  /* organiser sheet */
+  .org { width: 210mm; height: 296.5mm; background: var(--paper); color: var(--ink); transform-origin: top left; box-shadow: 0 10px 0 rgba(30, 42, 74, .15); padding: 16mm 18mm; display: flex; flex-direction: column; gap: 6mm; overflow: hidden; }
+  .org h2 { font-family: var(--display); font-size: 24pt; margin: 0; }
+  .org p, .org li { font-size: 11.5pt; line-height: 1.4; margin: 0; }
+  .org ol { margin: 0 0 0 6mm; padding: 0; display: grid; gap: 2mm; }
+  .org table { border-collapse: collapse; width: 100%; font-size: 11pt; }
+  .org th, .org td { text-align: left; padding: 2mm 3mm; border-bottom: 1pt solid #e8dfc9; vertical-align: top; }
+  .org th { font-family: var(--display); color: var(--ink-soft); font-size: 10pt; }
+  .org .big { font-family: var(--display); font-size: 16pt; background: var(--tint); border-radius: 4mm; padding: 4mm 6mm; }
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    :root { --bg: #fff; --fg: #1e2a4a; --muted: #4a5578; }
+    body { padding: 0; }
+    .intro { display: none; }
+    .stack { display: block; max-width: none; }
+    .frame { height: auto !important; overflow: visible; }
+    .sheet, .org { transform: none !important; box-shadow: none; break-after: page; }
+    .frame:last-child .org { break-after: auto; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+
+<div class="intro">
+  <h1>Little Preneurs Challenge Tickets</h1>
+  <p>Four A6 tickets per A4 sheet. Print on 200 gsm card, cut on the dashed lines, number them with a marker. The last page is the organiser's crib sheet for the desk and the two booths.</p>
+</div>
+
+<div class="stack">
+
+<div class="frame"><div class="sheet" id="tickets">
+  <!-- four identical tickets; the JS clones the first three times -->
+  <div class="ticket" style="--c: var(--rocket)">
+    <div class="t-num">No. ______</div>
+    <div class="t-brand">Builders of Tomorrow</div>
+    <div class="t-band"><b>CHALLENGE TICKET</b><span>Little Preneurs<br>Sunday 20 December</span></div>
+    <div class="t-fields">
+      <div><span>Name</span><br>&nbsp;</div>
+      <div><span>Age</span><br>&nbsp;</div>
+      <div><span>Team</span><br>&nbsp;</div>
+    </div>
+    <div class="t-stamps">
+      <div class="stamp" style="--c: var(--rocket)">
+        <div class="ring"><div><b>1 · WATER ROCKET</b>stamp here when you have launched three times</div></div>
+        <div class="line">best miss <i>&nbsp;</i> m · helper <i>&nbsp;</i></div>
+      </div>
+      <div class="stamp" style="--c: var(--sky)">
+        <div class="ring"><div><b>2 · HELICOPTER</b>stamp here after three timed drops</div></div>
+        <div class="line">average <i>&nbsp;</i> s · helper <i>&nbsp;</i></div>
+      </div>
+    </div>
+    <div class="t-foot"><b>Two stamps?</b> Bring this ticket to the Builders of Tomorrow desk before 5 pm to join the prize draw. Top of each board wins a bonus.</div>
+    <div class="t-url">builders.ascent-i-tech.in</div>
+  </div>
+</div></div>
+
+<div class="frame"><div class="org">
+  <h2>Organiser's crib sheet</h2>
+  <p>One page for the desk and the two booths. Keep it under the clipboard.</p>
+  <div class="big">Prize draw at 5 pm · ticket needs both stamps · one ticket per builder, teams of two share one</div>
+  <h2 style="font-size:16pt">At the desk</h2>
+  <ol>
+    <li>Write the ticket number before handing it over. Keep a tally of numbers given out.</li>
+    <li>Point to booth 1 first when the rocket lane is quiet, booth 2 first when it is busy.</li>
+    <li>Collect finished tickets in the box. Check both stamps and a helper initial beside each.</li>
+  </ol>
+  <h2 style="font-size:16pt">Booth 1 · Water rocket</h2>
+  <ol>
+    <li>Three launches per ticket. Kid reads water, pressure, angle and the landing distance on the tape.</li>
+    <li>Score is the distance from the chalked target line to first touchdown, best of three. Smaller is better.</li>
+    <li>Write the best miss on the ticket, stamp it, initial it, and put the name on the board if it beats rank 10.</li>
+  </ol>
+  <h2 style="font-size:16pt">Booth 2 · Paper helicopter</h2>
+  <ol>
+    <li>One build per ticket, one rebuild allowed. Drop height 2.0 m, the same person times all three drops.</li>
+    <li>Score is the average of three drops in seconds. Bigger is better. Write all three on the trial card.</li>
+    <li>Write the average on the ticket, stamp it, initial it, and update the board if it beats rank 10.</li>
+  </ol>
+  <table>
+    <thead><tr><th>Board</th><th>Score</th><th>Direction</th><th>Tie-break</th></tr></thead>
+    <tbody>
+      <tr><td>Water rocket</td><td>miss from target, m</td><td>smaller wins</td><td>earlier launch</td></tr>
+      <tr><td>Paper helicopter</td><td>average of three drops, s</td><td>bigger wins</td><td>fewer clips</td></tr>
+    </tbody>
+  </table>
+  <p>Stamps: one rubber stamp per booth, different colours. No stamp? A helper's initials inside the ring count.</p>
+</div></div>
+
+</div>
+
+<script>
+  (function () {
+    var sheet = document.getElementById('tickets');
+    var first = sheet.querySelector('.ticket');
+    for (var i = 0; i < 3; i++) sheet.appendChild(first.cloneNode(true));
+    var W = 793.7, H = 1120.6; /* 210 mm × 296.5 mm at 96 dpi */
+    var pages = document.querySelectorAll('.sheet, .org');
+    function fit() {
+      pages.forEach(function (p) {
+        var frame = p.parentNode;
+        var s = Math.min(1, frame.clientWidth / W);
+        p.style.transform = 'scale(' + s + ')';
+        frame.style.height = (H * s) + 'px';
+      });
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>

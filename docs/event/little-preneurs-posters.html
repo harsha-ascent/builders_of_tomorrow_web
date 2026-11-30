@@ -1,0 +1,512 @@
+<title>Little Preneurs Booth Posters</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap">
+<style>
+  /* Layout: eleven A3 portrait sheets for two booths, scaled to fit on screen, printed at true size. */
+  :root {
+    --bg: #fff8ec; --fg: #1e2a4a; --muted: #4a5578; --paper: #ffffff;
+    --ink: #1e2a4a; --ink-soft: #4a5578; --cream: #fff8ec; --tint: #fdf3dd;
+    --rocket: #ff6b6b; --sun: #ffd93d; --sky: #4cc9f0; --grass: #6bcb77; --grape: #845ec2; --amber: #ffb703;
+    --display: 'Fredoka', ui-rounded, 'Nunito', system-ui, sans-serif;
+    --body: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg: #131a2c; --fg: #f3efe6; --muted: #b9c0d4; color-scheme: dark; }
+  }
+  :root[data-theme="dark"] { --bg: #131a2c; --fg: #f3efe6; --muted: #b9c0d4; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg); font-family: var(--body); margin: 0;
+    padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px;
+  }
+  .intro { max-width: 1123px; margin: 0 auto 20px; }
+  .intro h1 { font-family: var(--display); font-size: 2rem; margin: 0 0 6px; }
+  .intro p { color: var(--muted); margin: 0; max-width: 70ch; }
+  .stack { display: grid; gap: 28px; max-width: 1123px; margin: 0 auto; }
+  .frame { width: 100%; overflow: hidden; }
+  .poster {
+    width: 297mm; height: 419.5mm; background: var(--paper); color: var(--ink); overflow: hidden; position: relative;
+    transform-origin: top left; display: flex; flex-direction: column; padding: 40px 52px 32px; gap: 18px;
+    box-shadow: 0 10px 0 rgba(30, 42, 74, .15);
+  }
+  .p-head { display: flex; flex-direction: column; gap: 10px; border-bottom: 10px solid var(--c); padding-bottom: 20px; }
+  .p-chip { align-self: flex-start; background: var(--c); color: #1e2a4a; font-family: var(--display); font-weight: 700; font-size: 30px; padding: 6px 22px; border-radius: 999px; letter-spacing: .02em; }
+  .p-head h1 { font-family: var(--display); font-weight: 700; font-size: 86px; line-height: 1.02; margin: 0; letter-spacing: -.01em; text-wrap: balance; }
+  .p-sub { font-size: 30px; color: var(--ink-soft); margin: 0; font-weight: 600; }
+  .p-art { margin: 0; background: var(--tint); border-radius: 36px; padding: 14px 24px; }
+  .p-art svg { width: 100%; display: block; }
+  .p-art text { font-family: 'Nunito', sans-serif; }
+  .p-art .lab { font-family: 'Fredoka', 'Nunito', sans-serif; font-weight: 600; }
+  .p-foot { display: flex; justify-content: space-between; font-size: 22px; color: var(--ink-soft); font-family: var(--display); margin-top: auto; }
+  .p-foot span:last-child { font-family: var(--body); }
+  h2.sec { font-family: var(--display); font-weight: 600; font-size: 40px; margin: 0; }
+  .lead { font-size: 28px; line-height: 1.35; margin: 0; }
+  /* formula cards */
+  .formulas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .formula { background: var(--ink); color: #fff8ec; border-radius: 26px; padding: 18px 24px; display: flex; flex-direction: column; gap: 6px; }
+  .formula .name { font-family: var(--display); font-size: 26px; color: var(--c); }
+  .formula .eq { font-family: var(--display); font-size: 42px; line-height: 1.15; }
+  .formula .means { font-size: 23px; line-height: 1.3; }
+  .formula .ours { font-size: 22px; line-height: 1.3; color: #ffd93d; }
+  .ideas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .idea { border-top: 8px solid var(--c); padding-top: 10px; }
+  .idea b { display: block; font-family: var(--display); font-weight: 600; font-size: 32px; line-height: 1.1; margin-bottom: 6px; }
+  .idea p { margin: 0; font-size: 24px; line-height: 1.32; }
+  /* tool cards */
+  .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .tool { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; align-items: center; background: var(--tint); border-radius: 26px; padding: 16px 20px; }
+  .tool svg { width: 150px; height: 120px; display: block; }
+  .tool b { display: block; font-family: var(--display); font-size: 30px; line-height: 1.1; }
+  .tool .unit { display: inline-block; font-family: var(--display); font-size: 22px; background: var(--c); color: #1e2a4a; padding: 2px 14px; border-radius: 999px; margin: 4px 0 6px; }
+  .tool p { margin: 0; font-size: 23px; line-height: 1.3; }
+  .steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+  .step { background: var(--c); color: #1e2a4a; border-radius: 22px; padding: 14px 16px; }
+  .step b { display: block; font-family: var(--display); font-size: 30px; line-height: 1.1; margin-bottom: 4px; }
+  .step span { font-size: 21px; line-height: 1.25; display: block; }
+  .warn { background: var(--ink); color: #fff8ec; border-radius: 26px; padding: 18px 26px; font-size: 24px; line-height: 1.35; }
+  .warn b { font-family: var(--display); font-size: 30px; display: block; margin-bottom: 4px; }
+  /* challenge */
+  .route { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .stop { background: var(--tint); border-radius: 26px; padding: 18px 20px; position: relative; }
+  .stop .n { position: absolute; top: -18px; left: 20px; width: 52px; height: 52px; border-radius: 50%; background: var(--c); color: #1e2a4a; display: grid; place-items: center; font-family: var(--display); font-weight: 700; font-size: 30px; }
+  .stop b { display: block; font-family: var(--display); font-size: 30px; line-height: 1.1; margin: 18px 0 6px; }
+  .stop p { margin: 0; font-size: 23px; line-height: 1.3; }
+  .rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .rule { border-left: 10px solid var(--c); padding: 6px 0 6px 20px; font-size: 24px; line-height: 1.32; }
+  .rule b { font-family: var(--display); font-size: 30px; display: block; }
+  /* leaderboard */
+  .board { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .board th { font-family: var(--display); font-size: 28px; text-align: left; padding: 10px 14px; border-bottom: 6px solid var(--c); color: var(--ink-soft); }
+  .board td { height: 86px; border-bottom: 3px solid #e8dfc9; padding: 0 14px; font-family: var(--display); font-size: 40px; color: var(--ink-soft); }
+  .board td.r { width: 90px; color: var(--ink); }
+  .board tr:nth-child(-n+3) td.r { color: #1e2a4a; }
+  .board td.r span { display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; background: var(--tint); font-size: 34px; }
+  .board tr:nth-child(1) td.r span { background: var(--sun); }
+  .board tr:nth-child(2) td.r span { background: #e6e6e6; }
+  .board tr:nth-child(3) td.r span { background: #e8b27a; }
+  .target { display: flex; gap: 24px; align-items: center; background: var(--tint); border-radius: 26px; padding: 16px 26px; font-size: 28px; }
+  .target b { font-family: var(--display); font-size: 34px; }
+  .blank { display: inline-block; min-width: 180px; border-bottom: 4px solid var(--ink); }
+  /* attraction posters */
+  .promo { padding: 0; gap: 0; display: block; }
+  .promo .hero { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 56px 60px; }
+  .promo h1 { font-family: var(--display); font-weight: 700; line-height: .95; margin: 0; letter-spacing: -.015em; }
+  .promo .kicker { font-family: var(--display); font-weight: 600; font-size: 34px; letter-spacing: .06em; text-transform: uppercase; }
+  .promo .big { font-size: 150px; }
+  .promo .mid { font-size: 112px; }
+  .promo .tag { font-size: 36px; line-height: 1.3; font-weight: 600; margin: 0; }
+  .promo .badge { position: absolute; width: 300px; height: 300px; border-radius: 50%; display: grid; place-items: center; text-align: center; font-family: var(--display); font-weight: 700; font-size: 40px; line-height: 1.05; padding: 24px; transform: rotate(-10deg); }
+  .promo .foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; font-family: var(--display); font-size: 28px; }
+  .promo .foot .when { font-size: 40px; line-height: 1.1; max-width: 640px; }
+  .promo .foot .when small { display: block; font-size: 26px; font-weight: 500; }
+  .promo .arrow { font-family: var(--display); font-weight: 700; font-size: 60px; white-space: nowrap; }
+  .check { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+  .check li { display: flex; align-items: center; gap: 22px; font-family: var(--display); font-size: 54px; }
+  .check li i { width: 70px; height: 70px; border: 7px solid currentColor; border-radius: 14px; flex: 0 0 auto; display: grid; place-items: center; font-style: normal; font-size: 50px; }
+  @media print {
+    @page { size: 297mm 420mm; margin: 0; }
+    :root { --bg: #fff; --fg: #1e2a4a; --muted: #4a5578; }
+    body { padding: 0; }
+    .intro { display: none; }
+    .stack { display: block; max-width: none; }
+    .frame { height: auto !important; overflow: visible; }
+    .poster { transform: none !important; box-shadow: none; break-after: page; }
+    .poster:last-child { break-after: auto; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  }
+</style>
+
+<div class="intro">
+  <h1>Little Preneurs Booth Posters</h1>
+  <p>Eleven A3 sheets for Sunday 20 December: physics and measuring posters for the Water Rocket and Paper Helicopter booths, the two-stamp challenge rules, two leaderboard boards, and four posters to pull kids in. Print at 100% on A3; laminate the two boards so they take whiteboard marker.</p>
+</div>
+
+<div class="stack">
+
+<!-- ===== 1 PHYSICS · WATER ROCKET ===== -->
+<div class="frame"><section class="poster" style="--c: var(--rocket)">
+  <header class="p-head">
+    <div class="p-chip">Physics · Water rocket</div>
+    <h1>Why the rocket flies</h1>
+    <p class="p-sub">The principle, the formulae, and our numbers at 40 psi</p>
+  </header>
+  <figure class="p-art">
+    <svg viewBox="0 0 1000 420" style="height: 360px" role="img" aria-label="A bottle rocket with water at the bottom and squeezed air above; water is pushed down and the rocket is pushed up">
+      <defs>
+        <marker id="r1d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9fd6"/></marker>
+        <marker id="r1u" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e04e4e"/></marker>
+      </defs>
+      <polygon points="450,100 550,100 500,20" fill="#ff6b6b" stroke="#1e2a4a" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="450" y="100" width="100" height="220" rx="16" fill="#ffffff" stroke="#1e2a4a" stroke-width="6"/>
+      <rect x="456" y="245" width="88" height="70" rx="10" fill="#4cc9f0"/>
+      <g fill="#4a5578" opacity="0.6"><circle cx="480" cy="150" r="5"/><circle cx="520" cy="135" r="5"/><circle cx="535" cy="190" r="5"/><circle cx="470" cy="210" r="5"/><circle cx="505" cy="225" r="5"/></g>
+      <polygon points="450,245 400,330 450,315" fill="#ffd93d" stroke="#1e2a4a" stroke-width="6" stroke-linejoin="round"/>
+      <polygon points="550,245 600,330 550,315" fill="#ffd93d" stroke="#1e2a4a" stroke-width="6" stroke-linejoin="round"/>
+      <rect x="486" y="320" width="28" height="30" fill="#ffffff" stroke="#1e2a4a" stroke-width="6"/>
+      <line x1="500" y1="360" x2="500" y2="412" stroke="#2a9fd6" stroke-width="14" stroke-linecap="round" marker-end="url(#r1d)"/>
+      <line x1="660" y1="250" x2="660" y2="60" stroke="#e04e4e" stroke-width="14" stroke-linecap="round" marker-end="url(#r1u)"/>
+      <text x="690" y="150" font-size="30" fill="#e04e4e" class="lab">rocket pushed UP</text>
+      <text x="690" y="188" font-size="24" fill="#4a5578">by the same force</text>
+      <text x="690" y="218" font-size="24" fill="#4a5578">that throws the water down</text>
+      <text x="432" y="206" text-anchor="end" font-size="26" fill="#4a5578">air at 40 psi</text>
+      <text x="432" y="234" text-anchor="end" font-size="22" fill="#4a5578">almost 3 times</text>
+      <text x="432" y="260" text-anchor="end" font-size="22" fill="#4a5578">outside pressure</text>
+      <text x="432" y="300" text-anchor="end" font-size="26" fill="#2a9fd6" font-weight="700">water, about a third</text>
+      <text x="525" y="400" font-size="28" fill="#2a9fd6" class="lab">water jet at 23 m/s</text>
+      <text x="100" y="70" font-size="30" fill="#1e2a4a" class="lab">Newton's third law</text>
+      <text x="100" y="106" font-size="23" fill="#4a5578">every push has an equal</text>
+      <text x="100" y="134" font-size="23" fill="#4a5578">push back, the other way</text>
+      <text x="100" y="340" font-size="30" fill="#1e2a4a" class="lab">Pressure</text>
+      <text x="100" y="376" font-size="23" fill="#4a5578">squeezed air pushes on</text>
+      <text x="100" y="404" font-size="23" fill="#4a5578">everything, the nozzle is the exit</text>
+    </svg>
+  </figure>
+  <div class="formulas">
+    <div class="formula"><span class="name">Thrust, the push</span><span class="eq">F = 2 × ΔP × A</span><span class="means">Twice the extra pressure times the nozzle opening. More pressure or a wider nozzle means a harder shove.</span><span class="ours">Ours: 40 psi is 2.8 bar extra, nozzle 22 mm, so about 210 N, the weight of a 21 kg bag.</span></div>
+    <div class="formula"><span class="name">Jet speed</span><span class="eq">v = √(2 × ΔP ÷ ρ)</span><span class="means">How fast the water leaves. ρ is the density of water, 1000 kg per m³.</span><span class="ours">Ours: about 23 m/s, faster than a cricket throw.</span></div>
+    <div class="formula"><span class="name">Momentum</span><span class="eq">m<sub>water</sub> × v<sub>water</sub> = m<sub>rocket</sub> × v<sub>rocket</sub></span><span class="means">What the water carries down, the rocket carries up. A lighter rocket ends up faster.</span><span class="ours">Ours: 400 g of water at 23 m/s shoves a 150 g rocket to roughly 60 m/s.</span></div>
+    <div class="formula"><span class="name">Range, no air drag</span><span class="eq">R = v² × sin(2θ) ÷ g</span><span class="means">Biggest when 2θ is 90°, so a 45° launch. Air drag shaves it to about 40°.</span><span class="ours">Ours: that is why the launcher has a 45° stop.</span></div>
+  </div>
+  <div class="ideas">
+    <div class="idea"><b>Air is the spring</b><p>Pumping stores energy in squeezed air. Water is only what gets thrown.</p></div>
+    <div class="idea"><b>A third full is best</b><p>Too little water, nothing to throw. Too much, no room for air. Test it.</p></div>
+    <div class="idea"><b>Drag steals the rest</b><p>The air it flies through slows it. Fins keep it straight so less is lost.</p></div>
+  </div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 2 PHYSICS · HELICOPTER ===== -->
+<div class="frame"><section class="poster" style="--c: var(--sky)">
+  <header class="p-head">
+    <div class="p-chip">Physics · Paper helicopter</div>
+    <h1>Why it spins and falls slowly</h1>
+    <p class="p-sub">Drag, autorotation, and the formulae behind a long flight</p>
+  </header>
+  <figure class="p-art">
+    <svg viewBox="0 0 1000 420" style="height: 360px" role="img" aria-label="A paper helicopter falling with drag pushing up on its blades, weight pulling down, and the blades spinning">
+      <defs>
+        <marker id="h2u" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#2a9fd6"/></marker>
+        <marker id="h2d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+        <marker id="h2s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#845ec2"/></marker>
+      </defs>
+      <g transform="translate(540,150)">
+        <rect x="-20" y="0" width="40" height="170" fill="#ffffff" stroke="#1e2a4a" stroke-width="6"/>
+        <rect x="-150" y="-38" width="140" height="42" rx="8" fill="#ffffff" stroke="#1e2a4a" stroke-width="6" transform="rotate(-16)"/>
+        <rect x="10" y="-38" width="140" height="42" rx="8" fill="#ffffff" stroke="#1e2a4a" stroke-width="6" transform="rotate(16)"/>
+        <rect x="-28" y="166" width="56" height="20" rx="6" fill="#4a5578"/>
+      </g>
+      <g stroke="#2a9fd6" stroke-width="9" stroke-linecap="round">
+        <line x1="440" y1="225" x2="440" y2="155" marker-end="url(#h2u)"/><line x1="480" y1="225" x2="480" y2="155" marker-end="url(#h2u)"/>
+        <line x1="600" y1="225" x2="600" y2="155" marker-end="url(#h2u)"/><line x1="640" y1="225" x2="640" y2="155" marker-end="url(#h2u)"/>
+      </g>
+      <text x="665" y="250" font-size="28" fill="#2a9fd6" class="lab">drag pushes up</text>
+      <line x1="540" y1="345" x2="540" y2="410" stroke="#1e2a4a" stroke-width="12" stroke-linecap="round" marker-end="url(#h2d)"/>
+      <text x="572" y="414" font-size="28" fill="#1e2a4a" class="lab">weight pulls down</text>
+      <path d="M420 95 A130 55 0 0 1 660 95" fill="none" stroke="#845ec2" stroke-width="8" stroke-dasharray="14 10" marker-end="url(#h2s)"/>
+      <text x="540" y="50" text-anchor="middle" font-size="26" fill="#845ec2" class="lab">tilted blades turn falling into spinning</text>
+      <text x="80" y="70" font-size="30" fill="#1e2a4a" class="lab">Drag</text>
+      <text x="80" y="106" font-size="23" fill="#4a5578">air is stuff; pushing</text>
+      <text x="80" y="134" font-size="23" fill="#4a5578">through it costs speed</text>
+      <text x="80" y="300" font-size="30" fill="#1e2a4a" class="lab">Terminal speed</text>
+      <text x="80" y="336" font-size="23" fill="#4a5578">it speeds up until drag</text>
+      <text x="80" y="364" font-size="23" fill="#4a5578">equals weight, then falls</text>
+      <text x="80" y="392" font-size="23" fill="#4a5578">at one steady speed</text>
+      <text x="720" y="300" font-size="30" fill="#1e2a4a" class="lab">Autorotation</text>
+      <text x="720" y="336" font-size="23" fill="#4a5578">each blade is tilted, so</text>
+      <text x="720" y="364" font-size="23" fill="#4a5578">the air pushes it sideways,</text>
+      <text x="720" y="392" font-size="23" fill="#4a5578">and the spin is free</text>
+    </svg>
+  </figure>
+  <div class="formulas">
+    <div class="formula"><span class="name">Drag</span><span class="eq">D = ½ × ρ × v² × C<sub>d</sub> × A</span><span class="means">Air density ρ, speed v, a shape number C<sub>d</sub>, and the blade area A. Double the speed and drag goes up four times.</span><span class="ours">Ours: ρ of air is 1.2 kg per m³; A is two blades of width × length.</span></div>
+    <div class="formula"><span class="name">Terminal speed</span><span class="eq">v = √(2 × m × g ÷ (ρ × C<sub>d</sub> × A))</span><span class="means">The steady falling speed, where drag has grown to match the weight m × g.</span><span class="ours">Ours: a 2 m drop reaches it in the first half metre.</span></div>
+    <div class="formula"><span class="name">Flight time</span><span class="eq">t ≈ h ÷ v</span><span class="means">Drop height divided by terminal speed. Slower speed, longer flight, higher on the board.</span><span class="ours">Ours: h is 2.0 m, so 2.5 s means it fell at about 0.8 m/s.</span></div>
+    <div class="formula"><span class="name">Rule of thumb</span><span class="eq">t ∝ √(A ÷ m)</span><span class="means">Time grows with the square root of area over mass. Double the blade area: 1.4 times longer. Double the mass: 1.4 times shorter.</span><span class="ours">Ours: that is why one extra clip costs you a lot.</span></div>
+  </div>
+  <div class="ideas">
+    <div class="idea"><b>Bigger blades, slower fall</b><p>More area catches more air. Until the blades flop, longer is better.</p></div>
+    <div class="idea"><b>Spin is drag's helper</b><p>A spinning rotor sweeps a whole disc of air, far more than two still strips.</p></div>
+    <div class="idea"><b>A clip buys straightness</b><p>Weight makes it fall faster but stops the wobble. Find the least you need.</p></div>
+  </div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 3 ENGINEERING · WATER ROCKET ===== -->
+<div class="frame"><section class="poster" style="--c: var(--rocket)">
+  <header class="p-head">
+    <div class="p-chip">Engineering · Water rocket</div>
+    <h1>How to measure a launch</h1>
+    <p class="p-sub">Every setting has a number and a tool. You hold the tool.</p>
+  </header>
+  <div class="tools">
+    <div class="tool">
+      <svg viewBox="0 0 150 120" aria-hidden="true"><rect x="55" y="10" width="40" height="100" rx="6" fill="#ffffff" stroke="#1e2a4a" stroke-width="4"/><rect x="59" y="60" width="32" height="46" fill="#4cc9f0"/><g stroke="#1e2a4a" stroke-width="2"><line x1="55" y1="30" x2="70" y2="30"/><line x1="55" y1="45" x2="65" y2="45"/><line x1="55" y1="60" x2="70" y2="60"/><line x1="55" y1="75" x2="65" y2="75"/><line x1="55" y1="90" x2="70" y2="90"/></g><text x="105" y="66" font-size="14" fill="#1e2a4a" font-family="Nunito, sans-serif">400</text></svg>
+      <div><b>Water</b><span class="unit">millilitres, ml</span><p>Measuring cylinder. Read at eye level, at the bottom of the curved surface. Syringe for the last few ml.</p></div>
+    </div>
+    <div class="tool">
+      <svg viewBox="0 0 150 120" aria-hidden="true"><circle cx="75" cy="62" r="48" fill="#ffffff" stroke="#1e2a4a" stroke-width="4"/><path d="M40 90 A45 45 0 1 1 110 90" fill="none" stroke="#1e2a4a" stroke-width="3"/><path d="M98 30 A45 45 0 0 1 110 90" fill="none" stroke="#e04e4e" stroke-width="7"/><line x1="75" y1="62" x2="100" y2="34" stroke="#1e2a4a" stroke-width="5" stroke-linecap="round"/><circle cx="75" cy="62" r="5" fill="#1e2a4a"/><text x="75" y="100" text-anchor="middle" font-size="13" fill="#1e2a4a" font-family="Fredoka, sans-serif">psi</text></svg>
+      <div><b>Pressure</b><span class="unit">pounds per sq. inch, psi</span><p>The gauge on the pump. Pump slowly and stop at your number. 40 psi is the hard limit at this booth.</p></div>
+    </div>
+    <div class="tool">
+      <svg viewBox="0 0 150 120" aria-hidden="true"><path d="M30 20 L120 20 A90 90 0 0 1 30 110 Z" fill="#ffffff" stroke="#1e2a4a" stroke-width="4"/><g stroke="#1e2a4a" stroke-width="2"><line x1="30" y1="110" x2="36" y2="104"/><line x1="94" y1="84" x2="88" y2="78"/><line x1="113" y1="55" x2="107" y2="52"/></g><line x1="34" y1="24" x2="76" y2="94" stroke="#e04e4e" stroke-width="3"/><circle cx="76" cy="96" r="6" fill="#e04e4e"/><text x="88" y="110" font-size="13" fill="#1e2a4a" font-family="Fredoka, sans-serif">45°</text></svg>
+      <div><b>Launch angle</b><span class="unit">degrees, °</span><p>Angle gauge on the rail: corner at the top end, let the string hang still, read where it crosses. Check with a protractor.</p></div>
+    </div>
+    <div class="tool">
+      <svg viewBox="0 0 150 120" aria-hidden="true"><rect x="10" y="60" width="130" height="22" fill="#ffd93d" stroke="#1e2a4a" stroke-width="3"/><g stroke="#1e2a4a" stroke-width="2"><line x1="25" y1="60" x2="25" y2="72"/><line x1="45" y1="60" x2="45" y2="68"/><line x1="65" y1="60" x2="65" y2="72"/><line x1="85" y1="60" x2="85" y2="68"/><line x1="105" y1="60" x2="105" y2="72"/><line x1="125" y1="60" x2="125" y2="68"/></g><circle cx="52" cy="40" r="7" fill="#e04e4e"/><text x="64" y="45" font-size="13" fill="#1e2a4a" font-family="Nunito, sans-serif">first touch</text><text x="10" y="105" font-size="12" fill="#4a5578" font-family="Nunito, sans-serif">tape stays taped down</text></svg>
+      <div><b>Landing distance</b><span class="unit">metres, m</span><p>The 30 m tape along the lane. Measure to where it first touched, not where it rolled. Write the sideways miss too.</p></div>
+    </div>
+  </div>
+  <h2 class="sec">The loop, every launch</h2>
+  <div class="steps">
+    <div class="step"><b>1 Predict</b><span>Write where you think it lands, before anything.</span></div>
+    <div class="step"><b>2 Set</b><span>Water, pressure, angle: three numbers on the card.</span></div>
+    <div class="step"><b>3 Launch</b><span>Behind the line. Pumper in goggles. Cord from 5 m.</span></div>
+    <div class="step"><b>4 Measure</b><span>You hold the tape. Helper only confirms.</span></div>
+    <div class="step"><b>5 Change one</b><span>One knob moves. Say why on the card.</span></div>
+  </div>
+  <div class="warn"><b>Mistakes that cost points</b>Reading the tape from where the rocket rolled to. Reading the cylinder from above. Reading the gauge while still pumping. Changing water and pressure in the same launch, so you cannot tell which one did it.</div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 4 ENGINEERING · HELICOPTER ===== -->
+<div class="frame"><section class="poster" style="--c: var(--sky)">
+  <header class="p-head">
+    <div class="p-chip">Engineering · Paper helicopter</div>
+    <h1>How to measure a flight</h1>
+    <p class="p-sub">Your time on the board is the average of three timed drops</p>
+  </header>
+  <div class="tools">
+    <div class="tool">
+      <svg viewBox="0 0 150 120" aria-hidden="true"><rect x="12" y="45" width="126" height="34" fill="#ffffff" stroke="#1e2a4a" stroke-width="3"/><g stroke="#1e2a4a" stroke-width="2"><line x1="24" y1="45" x2="24" y2="62"/><line x1="36" y1="45" x2="36" y2="55"/><line x1="48" y1="45" x2="48" y2="62"/><line x1="60" y1="45" x2="60" y2="55"/><line x1="72" y1="45" x2="72" y2="62"/><line x1="84" y1="45" x2="84" y2="55"/><line x1="96" y1="45" x2="96" y2="62"/><line x1="108" y1="45" x2="108" y2="55"/><line x1="120" y1="45" x2="120" y2="62"/></g><text x="20" y="74" font-size="9" fill="#4a5578" font-family="Nunito, sans-serif">1</text><text x="44" y="74" font-size="9" fill="#4a5578" font-family="Nunito, sans-serif">2</text><text x="68" y="74" font-size="9" fill="#4a5578" font-family="Nunito, sans-serif">3</text><text x="92" y="74" font-size="9" fill="#4a5578" font-family="Nunito, sans-serif">4</text><text x="116" y="74" font-size="9" fill="#4a5578" font-family="Nunito, sans-serif">5</text><text x="75" y="105" text-anchor="middle" font-size="13" fill="#1e2a4a" font-family="Nunito, sans-serif">fold line to blade tip</text></svg>
+      <div><b>Blade length and width</b><span class="unit">centimetres, cm</span><p>Ruler on the template before you cut. Length from the fold line to the tip. Write both on the card.</p></div>
+    </div>
+    <div class="tool">
+      <svg viewBox="0 0 150 120" aria-hidden="true"><path d="M60 30 v55 a12 12 0 0 0 24 0 v-45 a8 8 0 0 0 -16 0 v38" fill="none" stroke="#1e2a4a" stroke-width="4" stroke-linecap="round"/><path d="M95 40 v55 a12 12 0 0 0 24 0 v-45 a8 8 0 0 0 -16 0 v38" fill="none" stroke="#4a5578" stroke-width="4" stroke-linecap="round"/><text x="75" y="118" text-anchor="middle" font-size="12" fill="#1e2a4a" font-family="Nunito, sans-serif">count them</text></svg>
+      <div><b>Weight</b><span class="unit">paper clips</span><p>Count the clips, on the body only. Older builders weigh the helicopter on the scale in grams.</p></div>
+    </div>
+    <div class="tool">
+      <svg viewBox="0 0 150 120" aria-hidden="true"><line x1="40" y1="10" x2="40" y2="110" stroke="#1e2a4a" stroke-width="4"/><line x1="28" y1="22" x2="52" y2="22" stroke="#e04e4e" stroke-width="5"/><text x="58" y="27" font-size="13" fill="#e04e4e" font-family="Fredoka, sans-serif">2.0 m mark</text><rect x="70" y="40" width="10" height="34" fill="#ffffff" stroke="#1e2a4a" stroke-width="2"/><rect x="56" y="34" width="16" height="7" fill="#ffffff" stroke="#1e2a4a" stroke-width="2" transform="rotate(-16 64 37)"/><rect x="78" y="34" width="16" height="7" fill="#ffffff" stroke="#1e2a4a" stroke-width="2" transform="rotate(16 86 37)"/><text x="52" y="100" font-size="11" fill="#4a5578" font-family="Nunito, sans-serif">bottom at the mark</text></svg>
+      <div><b>Drop height</b><span class="unit">metres, m</span><p>Always 2.0 m. Bottom of the helicopter level with the mark, arm still, let go. No throwing and no push.</p></div>
+    </div>
+    <div class="tool">
+      <svg viewBox="0 0 150 120" aria-hidden="true"><circle cx="75" cy="66" r="42" fill="#ffffff" stroke="#1e2a4a" stroke-width="4"/><rect x="68" y="12" width="14" height="10" fill="#1e2a4a"/><line x1="75" y1="66" x2="75" y2="36" stroke="#e04e4e" stroke-width="4" stroke-linecap="round"/><line x1="75" y1="66" x2="96" y2="78" stroke="#1e2a4a" stroke-width="4" stroke-linecap="round"/><text x="75" y="100" text-anchor="middle" font-size="13" fill="#1e2a4a" font-family="Fredoka, sans-serif">2.47 s</text></svg>
+      <div><b>Flight time</b><span class="unit">seconds, s</span><p>Start on release, stop at first touch. Three drops, same timer person. Average = add the three, divide by three.</p></div>
+    </div>
+  </div>
+  <h2 class="sec">The loop, every design</h2>
+  <div class="steps">
+    <div class="step"><b>1 Predict</b><span>Guess the time before the first drop.</span></div>
+    <div class="step"><b>2 Build</b><span>Cut, fold, clip. Write length, width, clips.</span></div>
+    <div class="step"><b>3 Drop ×3</b><span>Same height, same timer, three times.</span></div>
+    <div class="step"><b>4 Average</b><span>Add the three, divide by three. That is your score.</span></div>
+    <div class="step"><b>5 Change one</b><span>Longer blades or fewer clips, never both at once.</span></div>
+  </div>
+  <div class="warn"><b>Mistakes that cost time</b>Throwing it instead of letting go. Starting the watch late, so the first and the third drop have different timers. Changing blade length and clips in the same build. A helicopter that wobbles into the wall: it still counts, so fix the wobble with one clip.</div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 5 CHALLENGE RULES ===== -->
+<div class="frame"><section class="poster" style="--c: var(--sun)">
+  <header class="p-head">
+    <div class="p-chip">The challenge</div>
+    <h1>Two stamps, one prize</h1>
+    <p class="p-sub">Do both booths, get your name on the boards, and bring the ticket to the prize desk</p>
+  </header>
+  <div class="route">
+    <div class="stop"><span class="n">1</span><b>Get a ticket</b><p>At the Builders of Tomorrow desk. Write your name and age. Keep it dry, the rocket booth is wet.</p></div>
+    <div class="stop"><span class="n">2</span><b>Water rocket</b><p>Three launches. Land as close to the target as you can. Your best distance goes on the board and the ticket gets its first stamp.</p></div>
+    <div class="stop"><span class="n">3</span><b>Paper helicopter</b><p>Build one, drop it three times from 2 m. Your average time goes on the board and the ticket gets its second stamp.</p></div>
+    <div class="stop"><span class="n">4</span><b>Prize desk</b><p>Two stamps on one ticket makes you eligible for the prize. The top of each board wins a bonus at 5 pm.</p></div>
+  </div>
+  <div class="rules">
+    <div class="rule"><b>Rocket board: closest wins</b>We chalk a target line on the lane. Your score is how far your best landing was from it, in metres. Smaller is better. Ties go to the earlier launch.</div>
+    <div class="rule"><b>Helicopter board: longest wins</b>Your score is the average of three timed drops, in seconds. Bigger is better. You may rebuild once and drop again; the better average stands.</div>
+    <div class="rule"><b>Everything is measured by you</b>You read the tape, the cylinder, the gauge and the stopwatch. A helper watches and signs the ticket. A number nobody measured does not go on the board.</div>
+    <div class="rule"><b>Fair for every age</b>Ages 4 to 7 get a helper for the pump and the scissors, and a fixed 45° angle. Everybody else sets all the knobs. One ticket per builder, teams of two share one.</div>
+  </div>
+  <div class="target"><b>Today's rocket target:</b> <span class="blank">&nbsp;</span> m from the launch line &nbsp;·&nbsp; <b>Boards close:</b> <span class="blank">&nbsp;</span></div>
+  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>builders.ascent-i-tech.in</span></footer>
+</section></div>
+
+<!-- ===== 6 LEADERBOARD · ROCKET ===== -->
+<div class="frame"><section class="poster" style="--c: var(--rocket)">
+  <header class="p-head">
+    <div class="p-chip">Leaderboard · Water rocket</div>
+    <h1>Closest to the target</h1>
+    <p class="p-sub">Best of three launches · distance from the target line in metres · smaller is better</p>
+  </header>
+  <div class="target"><b>Target today:</b> <span class="blank">&nbsp;</span> m &nbsp;·&nbsp; <b>Lane record:</b> <span class="blank">&nbsp;</span> m</div>
+  <table class="board">
+    <thead><tr><th>Rank</th><th>Name</th><th>Age</th><th>Miss (m)</th><th>Water · psi · angle</th></tr></thead>
+    <tbody>
+      <tr><td class="r"><span>1</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>2</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>3</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>4</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>5</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>6</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>7</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>8</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>9</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>10</span></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>laminate me, write with a whiteboard marker</span></footer>
+</section></div>
+
+<!-- ===== 7 LEADERBOARD · HELICOPTER ===== -->
+<div class="frame"><section class="poster" style="--c: var(--sky)">
+  <header class="p-head">
+    <div class="p-chip">Leaderboard · Paper helicopter</div>
+    <h1>Longest flight</h1>
+    <p class="p-sub">Average of three drops from 2.0 m · in seconds · bigger is better</p>
+  </header>
+  <div class="target"><b>Time to beat:</b> <span class="blank">&nbsp;</span> s &nbsp;·&nbsp; <b>Drop height:</b> 2.0 m, always</div>
+  <table class="board">
+    <thead><tr><th>Rank</th><th>Name</th><th>Age</th><th>Average (s)</th><th>Blades cm · clips</th></tr></thead>
+    <tbody>
+      <tr><td class="r"><span>1</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>2</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>3</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>4</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>5</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>6</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>7</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>8</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>9</span></td><td></td><td></td><td></td><td></td></tr>
+      <tr><td class="r"><span>10</span></td><td></td><td></td><td></td><td></td></tr>
+    </tbody>
+  </table>
+  <footer class="p-foot"><span>Builders of Tomorrow · Little Preneurs · 20 December</span><span>laminate me, write with a whiteboard marker</span></footer>
+</section></div>
+
+<!-- ===== 8 PROMO A · BLAST OFF ===== -->
+<div class="frame"><section class="poster promo" style="--c: var(--rocket); background: #fff8ec">
+  <div class="hero">
+    <div class="kicker" style="color:#e04e4e">Builders of Tomorrow · Little Preneurs</div>
+    <h1 class="big" style="color:#1e2a4a; margin-top: 18px">Launch<br>a real<br>rocket.</h1>
+    <p class="tag" style="color:#4a5578; margin-top: 26px; max-width: 620px">Water, air and you. Pick the pressure, set the angle, land it on the target. Three launches each.</p>
+    <svg viewBox="0 0 400 520" style="position:absolute; right: 40px; top: 300px; width: 440px; height: 572px" role="img" aria-label="A bottle rocket taking off on a jet of water">
+      <polygon points="150,120 250,120 200,20" fill="#ff6b6b" stroke="#1e2a4a" stroke-width="8" stroke-linejoin="round"/>
+      <rect x="150" y="120" width="100" height="240" rx="18" fill="#ffffff" stroke="#1e2a4a" stroke-width="8"/>
+      <rect x="157" y="270" width="86" height="82" rx="12" fill="#4cc9f0"/>
+      <circle cx="200" cy="200" r="26" fill="#ffd93d" stroke="#1e2a4a" stroke-width="6"/>
+      <polygon points="150,290 90,390 150,360" fill="#ffd93d" stroke="#1e2a4a" stroke-width="8" stroke-linejoin="round"/>
+      <polygon points="250,290 310,390 250,360" fill="#ffd93d" stroke="#1e2a4a" stroke-width="8" stroke-linejoin="round"/>
+      <rect x="186" y="360" width="28" height="30" fill="#ffffff" stroke="#1e2a4a" stroke-width="8"/>
+      <path d="M170 400 Q200 520 230 400 Q215 470 200 440 Q185 470 170 400 Z" fill="#4cc9f0" opacity="0.8"/>
+      <path d="M182 395 Q200 470 218 395" fill="#2a9fd6"/>
+    </svg>
+    <div class="badge" style="background:#ffd93d; color:#1e2a4a; left: 60px; top: 960px">FREE<br>ages 4 to 16</div>
+    <div class="foot" style="color:#1e2a4a">
+      <div class="when">Sunday 20 December<small>Water Rocket booth · bring a towel</small></div>
+      <div class="arrow">Booth 1 →</div>
+    </div>
+  </div>
+</section></div>
+
+<!-- ===== 9 PROMO B · BEAT THE CLOCK ===== -->
+<div class="frame"><section class="poster promo" style="--c: var(--sky); background: #4cc9f0">
+  <div class="hero">
+    <div class="kicker" style="color:#1e2a4a">Paper helicopter challenge</div>
+    <h1 class="mid" style="color:#1e2a4a; margin-top: 18px">Can yours<br>beat</h1>
+    <svg viewBox="0 0 600 600" style="width: 560px; height: 560px; margin: 10px auto 0" role="img" aria-label="A stopwatch reading 2.47 seconds">
+      <rect x="270" y="20" width="60" height="40" rx="8" fill="#1e2a4a"/>
+      <rect x="285" y="50" width="30" height="30" fill="#1e2a4a"/>
+      <circle cx="300" cy="330" r="250" fill="#ffffff" stroke="#1e2a4a" stroke-width="18"/>
+      <g stroke="#1e2a4a" stroke-width="6" stroke-linecap="round">
+        <line x1="300" y1="100" x2="300" y2="130"/><line x1="530" y1="330" x2="500" y2="330"/><line x1="300" y1="560" x2="300" y2="530"/><line x1="70" y1="330" x2="100" y2="330"/>
+        <line x1="415" y1="131" x2="400" y2="157"/><line x1="499" y1="215" x2="473" y2="230"/><line x1="499" y1="445" x2="473" y2="430"/><line x1="415" y1="529" x2="400" y2="503"/>
+        <line x1="185" y1="529" x2="200" y2="503"/><line x1="101" y1="445" x2="127" y2="430"/><line x1="101" y1="215" x2="127" y2="230"/><line x1="185" y1="131" x2="200" y2="157"/>
+      </g>
+      <text x="300" y="262" text-anchor="middle" font-size="150" font-family="Fredoka, sans-serif" font-weight="700" fill="#1e2a4a">2.47</text>
+      <text x="300" y="322" text-anchor="middle" font-size="56" font-family="Fredoka, sans-serif" font-weight="600" fill="#4a5578">seconds</text>
+      <line x1="300" y1="345" x2="300" y2="515" stroke="#e04e4e" stroke-width="12" stroke-linecap="round" transform="rotate(-28 300 345)"/>
+      <circle cx="300" cy="345" r="16" fill="#e04e4e"/>
+    </svg>
+    <p class="tag" style="color:#1e2a4a; text-align:center; margin-top: 10px">Cut, fold, clip, drop. Longest average of three drops tops the board.</p>
+    <div class="foot" style="color:#1e2a4a">
+      <div class="when">Sunday 20 December<small>Paper Helicopter booth · 5 minutes to build</small></div>
+      <div class="arrow">Booth 2 →</div>
+    </div>
+  </div>
+</section></div>
+
+<!-- ===== 10 PROMO C · TWO STAMPS ===== -->
+<div class="frame"><section class="poster promo" style="--c: var(--sun); background: #ffd93d">
+  <div class="hero">
+    <div class="kicker" style="color:#1e2a4a">The Builders of Tomorrow challenge</div>
+    <h1 class="mid" style="color:#1e2a4a; margin-top: 18px">Get both<br>stamps.<br>Win a prize.</h1>
+    <svg viewBox="0 0 700 420" style="width: 760px; height: 456px; margin: 30px auto 0" role="img" aria-label="A challenge ticket with two stamp circles, one stamped">
+      <rect x="20" y="20" width="660" height="380" rx="28" fill="#ffffff" stroke="#1e2a4a" stroke-width="8"/>
+      <circle cx="20" cy="210" r="30" fill="#ffd93d" stroke="#1e2a4a" stroke-width="8"/>
+      <circle cx="680" cy="210" r="30" fill="#ffd93d" stroke="#1e2a4a" stroke-width="8"/>
+      <text x="60" y="90" font-size="34" font-family="Fredoka, sans-serif" font-weight="600" fill="#1e2a4a">CHALLENGE TICKET</text>
+      <text x="60" y="130" font-size="24" font-family="Nunito, sans-serif" fill="#4a5578">Name ______________________   Age ____</text>
+      <circle cx="220" cy="270" r="90" fill="none" stroke="#1e2a4a" stroke-width="6" stroke-dasharray="12 10"/>
+      <text x="220" y="262" text-anchor="middle" font-size="26" font-family="Fredoka, sans-serif" font-weight="600" fill="#4a5578">ROCKET</text>
+      <text x="220" y="294" text-anchor="middle" font-size="20" font-family="Nunito, sans-serif" fill="#4a5578">stamp</text>
+      <circle cx="480" cy="270" r="90" fill="none" stroke="#1e2a4a" stroke-width="6" stroke-dasharray="12 10"/>
+      <g transform="rotate(-14 480 270)">
+        <circle cx="480" cy="270" r="78" fill="none" stroke="#e04e4e" stroke-width="8"/>
+        <circle cx="480" cy="270" r="62" fill="none" stroke="#e04e4e" stroke-width="3"/>
+        <text x="480" y="262" text-anchor="middle" font-size="28" font-family="Fredoka, sans-serif" font-weight="700" fill="#e04e4e">FLEW IT</text>
+        <text x="480" y="292" text-anchor="middle" font-size="18" font-family="Nunito, sans-serif" font-weight="700" fill="#e04e4e">2.47 s · 20 DEC</text>
+      </g>
+    </svg>
+    <p class="tag" style="color:#1e2a4a; margin-top: 30px; max-width: 760px">Launch a rocket at booth 1. Fly a helicopter at booth 2. Two stamps on one ticket and you are in the draw at 5 pm.</p>
+    <div class="foot" style="color:#1e2a4a">
+      <div class="when">Sunday 20 December<small>Tickets at the Builders of Tomorrow desk</small></div>
+      <div class="arrow">Start here →</div>
+    </div>
+  </div>
+</section></div>
+
+<!-- ===== 11 PROMO D · ENGINEERS WANTED ===== -->
+<div class="frame"><section class="poster promo" style="--c: var(--amber); background: #141b2e">
+  <div class="hero">
+    <div class="kicker" style="color:#ffb703">Mission control · Little Preneurs</div>
+    <h1 class="big" style="color:#f3efe6; margin-top: 18px">Engineers<br>wanted.</h1>
+    <p class="tag" style="color:#b9c0d4; margin-top: 22px; max-width: 700px">No experience needed. Bring curiosity, leave with a stamped ticket and your name on a board.</p>
+    <ul class="check" style="color:#f3efe6; margin-top: 48px">
+      <li><i style="color:#ffb703">✓</i>Pump a rocket to 30 psi</li>
+      <li><i style="color:#ffb703">✓</i>Read the angle on a gauge</li>
+      <li><i style="color:#ffb703">✓</i>Land it on the target</li>
+      <li><i style="color:#ffb703">✓</i>Build a helicopter that floats</li>
+      <li><i style="color:#ffb703">✓</i>Time it. Beat the board.</li>
+      <li><i style="color:#ffb703">&nbsp;</i>Collect the prize</li>
+    </ul>
+    <svg viewBox="0 0 300 300" style="position:absolute; right: 70px; top: 1130px; width: 250px; height: 250px" role="img" aria-label="A gauge dial with an amber needle">
+      <circle cx="150" cy="150" r="130" fill="none" stroke="#f3efe6" stroke-width="8"/>
+      <path d="M60 240 A125 125 0 1 1 240 240" fill="none" stroke="#4a5578" stroke-width="6"/>
+      <path d="M212 48 A125 125 0 0 1 240 240" fill="none" stroke="#ffb703" stroke-width="14"/>
+      <line x1="150" y1="150" x2="215" y2="80" stroke="#ffb703" stroke-width="12" stroke-linecap="round"/>
+      <circle cx="150" cy="150" r="14" fill="#f3efe6"/>
+      <text x="150" y="235" text-anchor="middle" font-size="30" font-family="Fredoka, sans-serif" font-weight="600" fill="#f3efe6">psi</text>
+    </svg>
+    <div class="foot" style="color:#f3efe6">
+      <div class="when">Sunday 20 December<small>Builders of Tomorrow, booths 1 and 2</small></div>
+      <div class="arrow" style="color:#ffb703">Report in →</div>
+    </div>
+  </div>
+</section></div>
+
+</div>
+
+<script>
+  (function () {
+    var posters = document.querySelectorAll('.poster');
+    var W = 1122.5, H = 1585.6;
+    function fit() {
+      posters.forEach(function (p) {
+        var frame = p.parentNode;
+        var s = Math.min(1, frame.clientWidth / W);
+        p.style.transform = 'scale(' + s + ')';
+        frame.style.height = (H * s) + 'px';
+      });
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>
