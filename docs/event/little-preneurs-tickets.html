@@ -5,7 +5,7 @@
 <style>
   /* Layout: A4 sheets of four A6 challenge tickets, cut on the dashed lines. */
   .t-top { display: flex; justify-content: space-between; align-items: center; }
-  .lp-logo { height: 13mm; width: auto; display: block; }
+  .lp-logo { height: 11mm; width: auto; display: block; }
   .lp-word { display: inline-flex; align-items: baseline; gap: 1px; font-family: 'Roboto Slab', 'Rockwell', Georgia, serif; font-weight: 800; font-size: 13pt; line-height: 1; white-space: nowrap; }
   .lp-word b { color: #222222; } .lp-word i { color: #ff4b4b; font-style: normal; }
   .lp-word svg { width: 11pt; height: 11pt; margin-left: 1pt; align-self: flex-start; }
@@ -27,8 +27,8 @@
   .intro p { color: var(--muted); margin: 0; max-width: 70ch; }
   .stack { display: grid; gap: 28px; max-width: 794px; margin: 0 auto; }
   .frame { width: 100%; overflow: hidden; }
-  .sheet { width: 210mm; height: 296.5mm; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; transform-origin: top left; box-shadow: 0 10px 0 rgba(30, 42, 74, .15); overflow: hidden; }
-  .ticket { border: 1.5px dashed #9aa3bd; padding: 8mm 8mm 7mm; display: flex; flex-direction: column; gap: 4mm; position: relative; background: #ffffff; }
+  .sheet { width: 210mm; height: 296.5mm; background: var(--paper); color: var(--ink); display: grid; grid-template-columns: 105mm 105mm; grid-template-rows: 148.25mm 148.25mm; transform-origin: top left; box-shadow: 0 10px 0 rgba(30, 42, 74, .15); overflow: hidden; }
+  .ticket { border: 1.5px dashed #9aa3bd; padding: 6mm 7mm 5mm; display: flex; flex-direction: column; gap: 3mm; position: relative; background: #ffffff; overflow: hidden; }
   .t-band { background: var(--sun); color: #1e2a4a; border-radius: 4mm; padding: 3mm 4mm; display: flex; justify-content: space-between; align-items: center; }
   .t-band b { font-family: var(--display); font-size: 17pt; letter-spacing: .02em; }
   .t-band span { font-family: var(--display); font-size: 9.5pt; text-align: right; line-height: 1.15; }
@@ -38,7 +38,7 @@
   .t-fields span { color: var(--ink-soft); font-size: 8pt; }
   .t-stamps { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-top: 1mm; }
   .stamp { text-align: center; }
-  .stamp .ring { width: 34mm; height: 34mm; margin: 0 auto; border-radius: 50%; border: 2pt dashed var(--c); display: grid; place-items: center; font-family: var(--display); color: var(--ink-soft); font-size: 8.5pt; line-height: 1.1; padding: 4mm; }
+  .stamp .ring { width: 31mm; height: 31mm; margin: 0 auto; border-radius: 50%; border: 2pt dashed var(--c); display: grid; place-items: center; font-family: var(--display); color: var(--ink-soft); font-size: 8pt; line-height: 1.1; padding: 3.5mm; }
   .stamp .ring b { display: block; color: var(--ink); font-size: 10.5pt; margin-bottom: 1mm; }
   .stamp .line { font-size: 8pt; color: var(--ink-soft); margin-top: 2mm; }
   .stamp .line i { font-style: normal; display: inline-block; min-width: 12mm; border-bottom: 1pt solid var(--ink); }
